@@ -43,7 +43,7 @@ Katnista is an independent derivative fork: see the
 - **Native plugin hosting**: LV2 support natively, with VST2, VST3,
   LADSPA and more hosted through the bundled Carla runtime, with insert
   slots, sends and a full mixer/fader workflow
-- **Clean UI** — GTK4 + libadwaita with a Catppuccin Mocha (blue) dark
+- **Clean UI**: GTK4 + libadwaita with a Catppuccin Mocha (blue) dark
   theme and HiDPI support
 
 ---
