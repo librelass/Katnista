@@ -180,3 +180,6 @@ venv
 
 # KDevelop
 *.kdev4
+
+# Katnista staged install tree (build output of scripts/build-katnista.sh)
+/stage/
