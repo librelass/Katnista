@@ -30,7 +30,7 @@ and a keyboard-friendly interface built on GTK4 / libadwaita.
 Katnista is an independent derivative fork — see the
 [trademark and affiliation notice](#-trademarks-and-affiliation) below.
 
-## ✨ Highlights
+## Highlights
 
 - **Built-in Vocal Tune Studio** — a full pitch-correction and
   pitch-editing environment for vocals, inspired by Audio Evolution
@@ -79,7 +79,7 @@ of the performance:
 - **Algorithms & tools** — **PSOLA** and **R3 Finer** modes, sibilance
   protection, plus select, split and erase editing tools
 
-## 📦 Requirements
+## Requirements
 
 | Component | Requirement |
 | --- | --- |
@@ -92,7 +92,7 @@ Katnista builds for strict baseline x86-64 — no AVX, AVX2, AVX-512, FMA
 or `-ffast-math` — so it runs on any Intel or AMD 64-bit CPU, however
 old. ARM and other architectures are not supported.
 
-## 🔨 Building from source
+## Building from source
 
 Katnista uses the **Meson** build system. The full, verified
 step-by-step guide (including the complete Fedora dependency list and
@@ -129,7 +129,7 @@ meson install -C builddir
 > (e.g. `2.6.0`), see the troubleshooting section in
 > [BUILD_FROM_SOURCE.md](BUILD_FROM_SOURCE.md).
 
-## 🤝 Contributing
+## Contributing
 
 Contributions are welcome! Please read
 [CONTRIBUTING.md](CONTRIBUTING.md) and the
@@ -137,7 +137,7 @@ Contributions are welcome! Please read
 before opening a pull request. Development internals are documented in
 [HACKING.md](HACKING.md).
 
-## 🙏 Acknowledgments
+## Acknowledgments
 
 Katnista stands on the shoulders of great free-software projects:
 
@@ -170,7 +170,7 @@ the dynamically linked system libraries (FFTW3, Rubber Band, libsndfile,
 libsamplerate, libsoxr, Chromaprint, LV2/lilv, ALSA, PulseAudio and
 more) are documented in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
-## ©️ Trademarks and affiliation
+## Trademarks and affiliation
 
 Katnista is an **independent derivative fork** of Zrythm v1.0.0. It is
 **not affiliated with, sponsored by, or endorsed by** the Zrythm
@@ -183,7 +183,7 @@ identification and truthful reference (nominative fair use).
 "Zrythm" and the Zrythm logo are trademarks of Alexandros Theodotou; the upstream trademark policy this
 repository inherits is in [TRADEMARKS.md](TRADEMARKS.md).
 
-## 📄 License
+## License
 
 Katnista is free software licensed under the
 **GNU Affero General Public License v3.0 or later** (AGPL-3.0-or-later,
