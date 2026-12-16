@@ -48,16 +48,8 @@ Katnista is an independent derivative fork: see the
 
 ---
 
-Katnista ships with a **built-in Vocal Tune** — a dedicated,
-monophonic pitch-correction and pitch-editing environment for vocal
-recordings/audio. Its workflow is inspired by the Vocal Tune Studio feature of
-[Audio Evolution Mobile](https://www.extreamsd.com/) by eXtream
-Software Development and by
-Melodyne-style editors; this is a workflow reference only — Katnista is
-an independent implementation and is not affiliated with, sponsored by,
-or endorsed by the makers of either product. Open it directly on any
-audio clip, edit inline or in a pop-out window, and shape every aspect
-of the performance:
+Katnista ships with a **built-in Vocal Tune**, a monophonic pitch-correction and pitch-editing environment for vocal
+recordings/audio. Its workflow is inspired by the Vocal Tune Studio feature of [Audio Evolution Mobile](https://www.extreamsd.com/) by eXtream Software Development and by Melodyne-style editors; this is a workflow reference only, Katnista is an independent implementation and is not affiliated with, sponsored by, or endorsed by the makers of either product. Open it directly on any audio clip, edit inline or in a pop-out window, and shape most aspect of the performance:
 
 | | |
 | --- | --- |
