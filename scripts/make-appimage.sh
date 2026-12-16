@@ -26,12 +26,12 @@ BUILD_DIR="${APP_DIR}/build/appimage"
 APPDIR="${BUILD_DIR}/AppDir"
 TOOLS_DIR="${HOME}/appimage-tools"
 
-if [[ ! -x "${STAGE_DIR}/bin/katnista" ]]; then
-  echo "ERROR: ${STAGE_DIR}/bin/katnista not found; run scripts/build-katnista.sh first." >&2
-  exit 1
+if [[ "${1:-}" == "--rebuild" ]]; then
+  "${SCRIPT_DIR}/build-katnista.sh"
 fi
 
-if [[ "${1:-}" == "--rebuild" ]]; then
+if [[ ! -x "${STAGE_DIR}/bin/katnista" ]]; then
+  echo "No staged build found; running scripts/build-katnista.sh..."
   "${SCRIPT_DIR}/build-katnista.sh"
 fi
 
