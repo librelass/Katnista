@@ -18,6 +18,8 @@ chord assistance, and native Linux audio plugin hosting.
 
 ---
 
+# WARNING: Katnista is still not production-ready yet. There are a lot of rooms and bugs to be fixed.
+
 ![Katnista main window with the Vocal Tune editor open](shots/stage34_fullclip_1366.png) ![Katnista on the first launch](shots/stage2_workspace.png)
 
 Katnista is a digital audio workstation for Intel/AMD (x86-64) Linux,
