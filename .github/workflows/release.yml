@@ -1,0 +1,56 @@
+# Build the Katnista AppImage and attach it to a GitHub Release.
+# Triggered by pushing a version tag, e.g. v1.0.0.
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  appimage:
+    name: Build and publish AppImage
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Check out repository (with subprojects)
+        uses: actions/checkout@v4
+
+      - name: Install build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            git meson ninja-build g++ gettext pkgconf flex bison help2man \
+            python3-sphinx doxygen sassc \
+            libgtk-4-dev libadwaita-1-dev libpanel-dev libjson-glib-dev \
+            libgtksourceview-5-dev \
+            libasound2-dev libpulse-dev libsdl2-dev librtaudio-dev librtmidi-dev \
+            libfftw3-dev librubberband-dev \
+            libogg-dev libvorbis-dev libflac-dev libopus-dev \
+            libmp3lame-dev libmpg123-dev libchromaprint-dev libsoxr-dev \
+            libsndfile1-dev libsamplerate0-dev \
+            liblilv-dev lv2-dev libpcre2-dev libxxhash-dev \
+            libyaml-dev libcyaml-dev libzstd-dev libgraphviz-dev libgtop2-dev \
+            guile-3.0-dev \
+            vamp-plugin-sdk libboost-dev libmagic-dev \
+            libcurl4-openssl-dev libjpeg-dev
+
+      - name: Fetch AppImage tooling
+        run: |
+          mkdir -p "$HOME/appimage-tools"
+          curl -sL -o "$HOME/appimage-tools/linuxdeploy-x86_64.AppImage" \
+            https://github.com/linuxdeploy/linuxdeploy/releases/download/continuous/linuxdeploy-x86_64.AppImage
+          curl -sL -o "$HOME/appimage-tools/appimagetool-x86_64.AppImage" \
+            https://github.com/AppImage/AppImageKit/releases/download/continuous/appimagetool-x86_64.AppImage
+          chmod +x "$HOME/appimage-tools/"*.AppImage
+
+      - name: Build AppImage
+        run: ./scripts/make-appimage.sh
+
+      - name: Publish release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: Katnista-*-x86_64.AppImage
+          generate_release_notes: true
