@@ -25,7 +25,10 @@ import sys
 # --------------------------------------------------------------------------------------------------------
 # Setup
 
-INSTALL_PREFIX = "/home/bluecat/Documents/Craft Anything/katnista/app/deps/carla-prefix"
+# Relative to this script's location (bin/) so the prefix works from any
+# checkout path: bin/ -> carla-prefix
+INSTALL_PREFIX = os.path.abspath(
+    os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
 
 CARLA_LIBDIR = os.path.join(INSTALL_PREFIX, "lib", "carla")
 CARLA_RESDIR = os.path.join(INSTALL_PREFIX, "share", "carla", "resources")

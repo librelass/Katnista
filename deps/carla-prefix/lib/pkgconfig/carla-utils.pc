@@ -1,6 +1,6 @@
-prefix=/home/bluecat/Documents/Craft\ Anything/katnista/app/deps/carla-prefix
-libdir=/home/bluecat/Documents/Craft\ Anything/katnista/app/deps/carla-prefix/lib
-includedir=/home/bluecat/Documents/Craft\ Anything/katnista/app/deps/carla-prefix/include
+prefix=${pcfiledir}/../..
+libdir=${prefix}/lib
+includedir=${prefix}/include
 
 Name: carla-utils
 Version: 2.6.0-alpha1
