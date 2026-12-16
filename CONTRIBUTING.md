@@ -49,8 +49,8 @@ website.
 You will find it useful to read introductory
 material about C. A C primer is available at
 <https://www.enlightenment.org/docs/c/start>.
-Also, make sure to read
-[HACKING.md](HACKING.md) for more details on the
+Also, make sure to read the developer documentation in the
+[doc/dev](doc/dev) directory for more details on the
 development setup, as well as the coding and
 cooperation conventions used in the project.
 

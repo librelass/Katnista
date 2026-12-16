@@ -12,7 +12,7 @@ our best to guide you.
 Coding
 ------
 Please see the
-:download:`HACKING <../../../HACKING.md>` file
+`CONTRIBUTING <../../../CONTRIBUTING.md>`_ file
 in the source distribution.
 
 Web Design

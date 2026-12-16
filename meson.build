@@ -1256,7 +1256,6 @@ zrythm_deps += x11_dep
 
 # copy doc files to build dir
 root_doc_files = [
-  'HACKING.md',
   'AUTHORS',
   'TRANSLATORS',
   'THANKS',

@@ -135,7 +135,7 @@ Contributions are welcome! Please read
 [CONTRIBUTING.md](CONTRIBUTING.md) and the
 [CONTRIBUTOR_CERTIFICATE_OF_ORIGIN](CONTRIBUTOR_CERTIFICATE_OF_ORIGIN)
 before opening a pull request. Development internals are documented in
-[HACKING.md](HACKING.md).
+the [doc/dev](doc/dev) directory.
 
 ## Acknowledgments
 

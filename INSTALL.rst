@@ -209,4 +209,4 @@ care of using the correct GSettings schemas and
 other resources in the installed prefix.
 
 For debugging and other developer tools, see
-`HACKING.md <HACKING.md>`_.
+`CONTRIBUTING.md <CONTRIBUTING.md>`_.
