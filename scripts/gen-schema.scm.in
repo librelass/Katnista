@@ -1391,7 +1391,7 @@ Args:
                      "")
                    (make-schema-key
                      "icon-theme" "s"
-                     "zrythm-dark"
+                     "katnista-dark"
                      "Icon theme"
                      "")
                  )) ;; ui/general

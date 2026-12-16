@@ -17,7 +17,7 @@ endforeach
 
 c = run_command ([
   'find',
-  meson_src_root / 'data/icon-themes/zrythm-dark/scalable',
+  meson_src_root / 'data/icon-themes/katnista-dark/scalable',
   '-name', '*.svg',
   ])
 gui_icons = c.stdout().strip().split('\n')

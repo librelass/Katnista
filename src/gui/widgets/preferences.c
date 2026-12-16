@@ -431,7 +431,7 @@ make_control (
       const char * default_themes[] = {
         (KEY_IS ("UI", "General", "css-theme"))
           ? "katnista-mocha-blue.css"
-          : "zrythm-dark",
+          : "katnista-dark",
         NULL
       };
       GtkStringList * string_list = gtk_string_list_new (default_themes);

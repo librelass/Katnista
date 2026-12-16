@@ -642,13 +642,13 @@ load_icon (
   g_message ("found: %d", found);
   if (!gtk_icon_theme_has_icon (icon_theme, icon_name))
     {
-      /* fallback to zrythm-dark and try again */
+      /* fallback to katnista-dark and try again */
       g_warning (
         "icon '%s' not found, falling back to "
-        "zrythm-dark",
+        "katnista-dark",
         icon_name);
       g_object_set (
-        default_settings, "gtk-icon-theme-name", "zrythm-dark", NULL);
+        default_settings, "gtk-icon-theme-name", "katnista-dark", NULL);
       found = gtk_icon_theme_has_icon (icon_theme, icon_name);
       g_message ("found: %d", found);
     }

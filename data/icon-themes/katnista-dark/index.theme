@@ -2,8 +2,8 @@
 # SPDX-License-Identifier: LicenseRef-ZrythmLicense
 
 [Icon Theme]
-Name=Zrythm Dark
-Comment=Zrythm Dark by the Zrythm authors
+Name=Katnista Dark
+Comment=Katnista Dark by the Katnista authors
 Inherits=default
 Directories=scalable/actions,scalable/apps,scalable/devices,scalable/emotes,scalable/mimetypes,scalable/places,scalable/status,scalable/tracktypes
 
