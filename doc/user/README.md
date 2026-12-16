@@ -38,7 +38,7 @@ reference it with
 
     :ref:`audio-bus-track`
 
-- To use zrythm-dark icons, use
+- To use katnista-dark icons, use
 
     |icon_zoom-in|
 

@@ -55,26 +55,26 @@ Icon Themes
 -----------
 
 .. important:: Icon theming is deprecated and will not be supported until we figure out a nice way to do it.
-   The following text still applies to some extent, however most icons used inside Zrythm are bundled inside the Zrythm executable and are not themable at the moment.
+   The following text still applies to some extent, however most icons used inside Katnista are bundled inside the Katnista executable and are not themable at the moment.
 
    Moreover, the following functionality is inherited from GTK, however
    it is likely that GTK/Freedesktop will change how icon theming works in the future, so we only mention it for reference.
 
-The icon theme that Zrythm uses is freedesktop-compliant,
+The icon theme that Katnista uses is freedesktop-compliant,
 so it can be easily overridden.
 
-To override the Zrythm icon theme with your own icon theme,
+To override the Katnista icon theme with your own icon theme,
 you need to create a directory similar to
-:file:`share/zrythm/themes/icons/zrythm-dark`
-under your Zrythm installation directory.
+:file:`share/katnista/themes/icons/katnista-dark`
+under your Katnista installation directory.
 
 For example,
-if your Zrythm directory is :file:`/home/me/zrythm`, you should
+if your Katnista directory is :file:`/home/me/katnista`, you should
 create a directory at
-:file:`/home/me/zrythm/themes/icons/zrythm-dark` with an
+:file:`/home/me/katnista/themes/icons/katnista-dark` with an
 :file:`index.theme` file and the icons you wish to override.
 
-An easy way to do it is by copying the directory that Zrythm
+An easy way to do it is by copying the directory that Katnista
 comes with and replacing the icons with your own.
 
 A more elegant way to do it is by following the
