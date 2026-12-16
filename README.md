@@ -131,8 +131,7 @@ meson install -C builddir
 
 ## Contributing
 
-Contributions are welcome! Please read
-[CONTRIBUTING.md](CONTRIBUTING.md) and the
+Contributions are welcome! Please read the
 [CONTRIBUTOR_CERTIFICATE_OF_ORIGIN](CONTRIBUTOR_CERTIFICATE_OF_ORIGIN)
 before opening a pull request. Development internals are documented in
 the [doc/dev](doc/dev) directory.
