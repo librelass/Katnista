@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="data/icon-themes/zrythm-dark/scalable/apps/org.katnista.Katnista.svg" alt="Katnista logo" width="160"/>
+<img src="data/icon-themes/katnista-dark/scalable/apps/org.katnista.Katnista.svg" alt="Katnista logo" width="160"/>
 
 # Katnista
 
