@@ -59,30 +59,46 @@ echo "Assembling AppDir..."
 rm -rf "${BUILD_DIR}"
 mkdir -p "${APPDIR}"
 cp -a "${STAGE_DIR}" "${APPDIR}/usr"
+mkdir -p "${APPDIR}/usr/lib64"
+
+# Bundle AGPL and third-party license texts inside the AppImage
+mkdir -p "${APPDIR}/usr/share/licenses/katnista"
+[[ -f "${APP_DIR}/COPYING" ]] && cp -a "${APP_DIR}/COPYING" "${APPDIR}/usr/share/licenses/katnista/"
+[[ -d "${APP_DIR}/LICENSES" ]] && cp -a "${APP_DIR}/LICENSES" "${APPDIR}/usr/share/licenses/katnista/"
+[[ -f "${APP_DIR}/THIRD_PARTY_NOTICES.md" ]] && cp -a "${APP_DIR}/THIRD_PARTY_NOTICES.md" "${APPDIR}/usr/share/licenses/katnista/"
 
 # GStreamer plugins (dlopened by libgstreamer; not pulled in by ldd)
-GST_PLUG_DIR="/usr/lib64/gstreamer-1.0"
-if [[ -d "${GST_PLUG_DIR}" ]]; then
+GST_PLUG_DIR=""
+for d in /usr/lib64/gstreamer-1.0 /usr/lib/x86_64-linux-gnu/gstreamer-1.0; do
+  [[ -d "$d" ]] && GST_PLUG_DIR="$d" && break
+done
+if [[ -n "${GST_PLUG_DIR}" ]]; then
   cp -a "${GST_PLUG_DIR}" "${APPDIR}/usr/lib64/gstreamer-1.0"
 else
-  echo "WARNING: ${GST_PLUG_DIR} not found; GStreamer playback will not work." >&2
+  echo "WARNING: gstreamer-1.0 plugin dir not found; GStreamer playback may not work." >&2
 fi
 
 # GIO modules (dconf settings backend etc.)
-if [[ -d "/usr/lib64/gio/modules" ]]; then
-  mkdir -p "${APPDIR}/usr/lib64/gio"
-  cp -a "/usr/lib64/gio/modules" "${APPDIR}/usr/lib64/gio/modules"
-fi
+for d in /usr/lib64/gio/modules /usr/lib/x86_64-linux-gnu/gio/modules; do
+  if [[ -d "$d" ]]; then
+    mkdir -p "${APPDIR}/usr/lib64/gio"
+    cp -a "$d" "${APPDIR}/usr/lib64/gio/modules"
+    break
+  fi
+done
 
 # gdk-pixbuf loaders + a placeholder loaders.cache (@@APPDIR@@ is
 # substituted at runtime by AppRun, since the AppImage mounts at a
 # random path)
-PIXBUF_BASE="/usr/lib64/gdk-pixbuf-2.0"
-if [[ -d "${PIXBUF_BASE}" ]]; then
+PIXBUF_BASE=""
+for d in /usr/lib64/gdk-pixbuf-2.0 /usr/lib/x86_64-linux-gnu/gdk-pixbuf-2.0; do
+  [[ -d "$d" ]] && PIXBUF_BASE="$d" && break
+done
+if [[ -n "${PIXBUF_BASE}" ]]; then
   cp -a "${PIXBUF_BASE}" "${APPDIR}/usr/lib64/gdk-pixbuf-2.0"
   find "${APPDIR}/usr/lib64/gdk-pixbuf-2.0" -name "loaders.cache" -delete
   if [[ -f "${PIXBUF_BASE}/2.10.0/loaders.cache" ]]; then
-    sed "s|${PIXBUF_BASE}|@@APPDIR@@${PIXBUF_BASE}|g" \
+    sed "s|${PIXBUF_BASE}|@@APPDIR@@/usr/lib64/gdk-pixbuf-2.0|g" \
       "${PIXBUF_BASE}/2.10.0/loaders.cache" \
       > "${APPDIR}/usr/lib64/gdk-pixbuf-2.0/2.10.0/loaders.cache"
   fi
@@ -111,7 +127,7 @@ export APPDIR
 
 USR="${APPDIR}/usr"
 
-export LD_LIBRARY_PATH="${USR}/lib64/katnista/carla:${USR}/lib64/katnista:${USR}/lib64:${USR}/lib${LD_LIBRARY_PATH:+:${LD_LIBRARY_PATH}}"
+export LD_LIBRARY_PATH="${USR}/lib64/katnista/carla:${USR}/lib64/katnista:${USR}/lib/x86_64-linux-gnu/katnista/carla:${USR}/lib/x86_64-linux-gnu/katnista:${USR}/lib64:${USR}/lib/x86_64-linux-gnu:${USR}/lib${LD_LIBRARY_PATH:+:${LD_LIBRARY_PATH}}"
 export GSETTINGS_SCHEMA_DIR="${USR}/share/glib-2.0/schemas"
 export GSETTINGS_BACKEND=dconf
 export GIO_MODULE_DIR="${USR}/lib64/gio/modules"
@@ -138,6 +154,7 @@ chmod +x "${APPDIR}/AppRun"
 # Deploy libraries with linuxdeploy
 # ---------------------------------------------------------------------------
 echo "Deploying shared libraries with linuxdeploy (this can take a minute)..."
+export APPIMAGE_EXTRACT_AND_RUN=1
 LDEP=()
 LDEP+=(-e "${APPDIR}/usr/bin/katnista")
 for so in "${APPDIR}"/usr/lib64/gstreamer-1.0/*.so \
