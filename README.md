@@ -27,20 +27,20 @@ It offers a built-in monophonic vocal pitch-correction and editing
 studio with Melodyne-style pitch-curve editing, inspired by the Vocal
 Tune feature of Audio Evolution Mobile Studio (workflow reference only),
 and a keyboard-friendly interface built on GTK4 / libadwaita.
-Katnista is an independent derivative fork — see the
+Katnista is an independent derivative fork: see the
 [trademark and affiliation notice](#-trademarks-and-affiliation) below.
 
 ## Highlights
 
-- **Built-in Vocal Tune Studio** — a full pitch-correction and
+- **Built-in Vocal Tune Studio**: a full pitch-correction and
   pitch-editing environment for vocals, inspired by Audio Evolution
   Mobile's Vocal Tune Studio
-- **Streamlined arranging** — a focused timeline with chords, scales and
+- **Streamlined arranging**: a focused timeline with chords, scales and
   markers tracks, adaptive linking, and quick clip editing
-- **Flexible automation** — draw and edit automation across any parameter
-- **Chord assistance** — chord track and scale assistance built into the
+- **Flexible automation**: draw and edit automation across any parameter
+- **Chord assistance**: chord track and scale assistance built into the
   arrangement workflow
-- **Native plugin hosting** — LV2 support natively, with VST2, VST3,
+- **Native plugin hosting**: LV2 support natively, with VST2, VST3,
   LADSPA and more hosted through the bundled Carla runtime, with insert
   slots, sends and a full mixer/fader workflow
 - **Modern UI** — GTK4 + libadwaita with a Catppuccin Mocha (blue) dark
@@ -64,19 +64,19 @@ of the performance:
 | ![Vocal Tune Studio embedded in the main window](shots/stage3_vocal_tune_embedded.png) | ![Vocal Tune Studio, pop-out window](shots/stage3_vocal_tune_popout.png) |
 | *Embedded in the clip editor* | *Pop-out window* |
 
-- **Pitch curve editor** — visualize and redraw the detected pitch over
+- **Pitch editor**: visualize and redraw the detected pitch over
   the waveform on a piano-roll style grid, with wave, **Pitch & Time**
   and **Time Only** views
-- **Analysis & key detection** — automatic pitch analysis with
+- **Analysis & key detection**: automatic pitch analysis with
   **Detect Key**, chromatic or **Snap: Scale** snapping, and per-region
   or full-file processing
-- **Correction** — note sensitivity, retune time, retune amount and
+- **Correction**: note sensitivity, retune time, retune amount and
   pitch quantize, from subtle natural correction to hard auto-tune
-- **Tone shaping** — volume, formant correction and formant shift in
+- **Tone shaping**: volume, formant correction and formant shift in
   semitones
-- **Vibrato** — depth, rate, pre-delay and rate-delay controls for
+- **Vibrato**: depth, rate, pre-delay and rate-delay controls for
   natural or stylized vibrato
-- **Algorithms & tools** — **PSOLA** and **R3 Finer** modes, sibilance
+- **Algorithms & tools**: **PSOLA** and **R3 Finer** modes, sibilance
   protection, plus select, split and erase editing tools
 
 ## Requirements
@@ -86,7 +86,7 @@ of the performance:
 | OS | Linux, Intel/AMD x86-64 only (no ARM, 32-bit, macOS or Windows) |
 | Toolkit | GTK4, libadwaita, libpanel |
 | Audio/MIDI | ALSA, PulseAudio, JACK / PipeWire-JACK (loaded dynamically); SDL2 / RtAudio / RtMidi optional (disabled by default) |
-| Plugins | Carla — a hard build dependency of the bundled build (`-Dcarla=enabled`) |
+| Plugins | Carla: a hard build dependency of the bundled build (`-Dcarla=enabled`) |
 
 Katnista builds for strict baseline x86-64 — no AVX, AVX2, AVX-512, FMA
 or `-ffast-math` — so it runs on any Intel or AMD 64-bit CPU, however
@@ -142,7 +142,7 @@ before opening a pull request. Development internals are documented in
 Katnista stands on the shoulders of great free-software projects:
 
 - [Zrythm](https://www.zrythm.org/) by Alexandros Theodotou and
-  contributors — the DAW Katnista is derived from. [AUTHORS](AUTHORS),
+  contributors: the DAW Katnista is derived from. [AUTHORS](AUTHORS),
   [THANKS](THANKS) and [TRANSLATORS](TRANSLATORS) document the upstream
   Zrythm contributors and are preserved with this repository.
 - The GTK / libadwaita teams and the wider GNU/Linux audio community
