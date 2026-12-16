@@ -279,7 +279,9 @@ stage2_verify_run (void)
    * TEST 1: Relocated Carla Discovery & Real VST3 Hosting
    * -------------------------------------------------------------------- */
   printf ("[Test1] Running Carla VST3 discovery from relocated prefix...\n");
-  g_setenv ("VST3_PATH", "/home/bluecat/.vst3", TRUE);
+  gchar * vst3_dir = g_build_filename (g_get_home_dir (), ".vst3", NULL);
+  g_setenv ("VST3_PATH", vst3_dir, TRUE);
+  g_free (vst3_dir);
   z_carla_discovery_start (
     PLUGIN_MANAGER->carla_discovery, BINARY_NATIVE, Z_PLUGIN_PROTOCOL_VST3);
   while (!z_carla_discovery_idle (PLUGIN_MANAGER->carla_discovery))
@@ -295,7 +297,7 @@ stage2_verify_run (void)
     PLUGIN_MANAGER->plugin_descriptors->len);
 
   PluginDescriptor * pitchnet = find_vst3_descriptor_by_substr ("PitchNet.vst3");
-  CHECK (pitchnet != NULL, "PitchNet.vst3 not discovered in /home/bluecat/.vst3");
+  CHECK (pitchnet != NULL, "PitchNet.vst3 not discovered in ~/.vst3");
 
   PluginDescriptor * second_pl =
     find_vst3_descriptor_by_substr ("IEM/MultiEQ.vst3");
