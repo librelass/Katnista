@@ -10,19 +10,6 @@ zrythm_srcs = files ([
   'zrythm_app.c',
   ])
 
-# add the translators C string header to the sources
-if guile.found ()
-  translators_c_h = configure_file (
-    input: translators_c_header_gen_wrap,
-    output: 'translators.h',
-    command: [
-      '@INPUT0@', '@OUTPUT@', 'about',
-      meson_src_root / 'TRANSLATORS',
-      ],
-    )
-  zrythm_srcs += translators_c_h
-endif
-
 subdir('actions')
 subdir('dsp')
 subdir('gui')

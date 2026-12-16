@@ -1257,8 +1257,6 @@ zrythm_deps += x11_dep
 # copy doc files to build dir
 root_doc_files = [
   'AUTHORS',
-  'TRANSLATORS',
-  'THANKS',
   ]
 foreach f : root_doc_files
   configure_file (

@@ -129,25 +129,17 @@ meson install -C builddir
 > (e.g. `2.6.0`), see the troubleshooting section in
 > [BUILD_FROM_SOURCE.md](BUILD_FROM_SOURCE.md).
 
-## Contributing
-
-Contributions are welcome! Please read the
-[CONTRIBUTOR_CERTIFICATE_OF_ORIGIN](CONTRIBUTOR_CERTIFICATE_OF_ORIGIN)
-before opening a pull request. Development internals are documented in
-the [doc/dev](doc/dev) directory.
-
 ## Contributors
 
-- [librelass](https://github.com/librelass) — owner and maintainer
+- [librelass](https://github.com/librelass) — Creator and maintainer
 
 ## Acknowledgments
 
 Katnista stands on the shoulders of great free-software projects:
 
 - [Zrythm](https://www.zrythm.org/) by Alexandros Theodotou and
-  contributors: the DAW Katnista is derived from. [AUTHORS](AUTHORS),
-  [THANKS](THANKS) and [TRANSLATORS](TRANSLATORS) document the upstream
-  Zrythm contributors and are preserved with this repository.
+  contributors: the DAW Katnista is derived from. [AUTHORS](AUTHORS)
+  documents the upstream Zrythm contributors.
 - The GTK / libadwaita teams and the wider GNU/Linux audio community
 
 Every bundled third-party component and its license:

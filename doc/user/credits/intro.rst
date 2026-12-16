@@ -16,27 +16,3 @@ These include developers, graphic artists and other authors of copyrightable wor
    :start-after: Authors:
    :end-before: ----
 
-Translators
------------
-These include translators of the software, the user
-manual and the website.
-
-.. only:: html or epub
-
-   .. literalinclude:: ../../../TRANSLATORS
-      :language: text
-      :end-before: ----
-
-.. only:: latex
-
-   See the
-   :download:`TRANSLATORS <../../../TRANSLATORS>`
-   file in the source distribution.
-
-Other Contributors
-------------------
-
-.. literalinclude:: ../../../THANKS
-   :language: text
-   :start-after: Thanks:
-   :end-before: ----
