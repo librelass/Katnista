@@ -1357,41 +1357,27 @@ show_context_menu (ArrangerWidget * self, gdouble x, gdouble y)
   gtk_widget_measure (
     sw, GTK_ORIENTATION_VERTICAL, sw_w, &min_h, &sw_h, NULL, NULL);
 
-  /* Popover frame extras: contents padding/border (18px) + arrow (12px). */
-  const int frame_h = 30;
-  const int nat_w = sw_w + 18;
-  const int nat_h = sw_h + frame_h;
+    /* Popover frame extras: contents padding/border (18px). */
+    const int nat_w = sw_w + 18;
 
-  /* Keep the menu inside the track area (above the transport bar). */
-  const int  area_w = gtk_widget_get_width (GTK_WIDGET (self));
-  const int  area_h = gtk_widget_get_height (GTK_WIDGET (self));
-  const int  margin = 4;
-  const int  below = MAX (0, area_h - (int) py - 1 - margin);
-  const int  above = MAX (0, (int) py - margin);
-  const bool use_top = nat_h > below && (above >= nat_h || above > below);
-  const int  avail = use_top ? above : below;
-  gtk_popover_set_position (
-    popover, use_top ? GTK_POS_TOP : GTK_POS_BOTTOM);
+    /* Avoid capping menu height against a short pinned lane's widget height. */
+    gtk_popover_set_position (popover, GTK_POS_BOTTOM);
+    gtk_scrolled_window_set_max_content_height (scrolled, -1);
 
-  /* If the menu is taller than the chosen side, cap its height to scroll. */
-  if (nat_h > avail)
-    {
-      const int cap = MAX (16, MIN (sw_h, avail - frame_h));
-      gtk_scrolled_window_set_max_content_height (scrolled, cap);
-    }
-
-  /* Shift horizontally so the menu stays inside the track area. */
-  double show_x = px;
-  if (area_w > 0 && nat_w > 0)
-    {
-      const double left = px - nat_w / 2.0;
-      if (left < margin)
-        show_x += margin - left;
-      else if (left + nat_w > area_w - margin)
-        show_x -= left + nat_w - (area_w - margin);
-    }
-  z_gtk_show_context_menu_from_g_menu (self->popover_menu, show_x, py, menu);
-}
+    /* Shift horizontally so the menu stays inside the track area. */
+    const int area_w = gtk_widget_get_width (GTK_WIDGET (self));
+    const int margin = 4;
+    double show_x = px;
+    if (area_w > 0 && nat_w > 0)
+      {
+        const double left = px - nat_w / 2.0;
+        if (left < margin)
+          show_x += margin - left;
+        else if (left + nat_w > area_w - margin)
+          show_x -= left + nat_w - (area_w - margin);
+      }
+    z_gtk_show_context_menu_from_g_menu (self->popover_menu, show_x, py, menu);
+  }
 
 void
 arranger_widget_show_context_menu (

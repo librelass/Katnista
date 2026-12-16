@@ -1431,52 +1431,57 @@ shortcuts-section > box > stackswitcher > button {
 .vt-top-bar {
   background-color: @ctp_mantle;
   border-bottom: 1px solid alpha(@ctp_surface1, 0.28);
-  padding: 1px 10px;
+  padding: 1px 8px;
   min-height: 18px;
 }
 
-.vt-top-bar > :first-child { margin-start: 8px; }
-.vt-top-bar > :not(.vt-toolbar-sep):not(:last-child) { margin-end: 8px; }
+.vt-top-bar-row1 {
+  background-color: @ctp_mantle;
+  border-bottom: 1px solid alpha(@ctp_surface1, 0.25);
+}
 
-.vt-top-bar-row2 { background-color: @ctp_mantle; border-bottom: 1px solid alpha(@ctp_surface1, 0.35); }
-.vt-top-bar-row3 { background-color: @ctp_mantle; border-bottom: 1px solid alpha(@ctp_surface1, 0.55); }
+.vt-top-bar-row2 {
+  background-color: @ctp_mantle;
+  border-bottom: 1px solid alpha(@ctp_surface1, 0.50);
+}
 
 .vt-toolbar-sep {
   background-color: alpha(@ctp_surface1, 0.45);
   min-width: 1px;
-  margin: 4px 5px;
+  margin: 4px 4px;
 }
 
-/* Flat toolbar controls: one height, one type size, borderless.
-   Quiet text by default; soft blue fill when active. */
 .vt-btn,
 .vt-dropdown > button,
 .vt-menubtn > button {
-  min-height: 14px;
-  min-width: 14px;
-  padding: 1px 7px;
+  min-height: 18px;
+  min-width: 18px;
+  padding: 0px 7px;
   font-size: 10.5px;
   font-weight: 500;
-  border-radius: 0;
-  background-color: transparent;
+  border-radius: 5px;
+  background-color: alpha(@ctp_surface0, 0.72);
   background-image: none;
-  border: 1px solid transparent;
+  border: 1px solid alpha(@ctp_surface1, 0.55);
   color: @ctp_subtext0;
   box-shadow: none;
+  transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease;
 }
 
-/* Dropdowns keep a subtle fill so they read as fields. */
+.vt-power-btn {
+  font-weight: 600;
+}
+
 .vt-dropdown > button,
 .vt-menubtn > button {
-  padding: 1px 8px;
-  background-color: alpha(@ctp_surface0, 0.55);
+  padding: 0px 8px;
   color: @ctp_text;
 }
 
 .vt-btn label,
 .vt-dropdown > button label,
 .vt-menubtn > button label {
-  font-size: 10.5px;
+  font-size: 11px;
   font-weight: 500;
   color: inherit;
 }
@@ -1489,39 +1494,33 @@ shortcuts-section > box > stackswitcher > button {
 
 .vt-dropdown > button image,
 .vt-menubtn > button image {
-  -gtk-icon-size: 10px;
-  min-width: 10px;
-  min-height: 10px;
-  margin-left: 1px;
+  -gtk-icon-size: 11px;
+  min-width: 11px;
+  min-height: 11px;
+  margin-left: 3px;
   color: @ctp_subtext0;
 }
 
-.vt-btn:hover {
-  background-color: alpha(@ctp_surface0, 0.85);
-  border-color: transparent;
-  color: @ctp_text;
-}
-
+.vt-btn:hover,
 .vt-dropdown > button:hover,
 .vt-menubtn > button:hover {
-  background-color: alpha(@ctp_surface1, 0.70);
-  border-color: transparent;
+  background-color: @ctp_surface0;
+  border-color: alpha(@ctp_surface2, 0.85);
   color: @ctp_text;
 }
 
-/* Active/checked: soft blue fill, blue text, no border. Long chains outrank global :checked rule. */
 .vocal-tune-root button.vt-btn:not(.record-button):not(.solo-button):not(.mute-button):not(.listen-button):not(.channel-slot-activate-btn):not(.suggested-action):not(.destructive-action):checked,
 .vocal-tune-root button.vt-btn:not(.record-button):not(.solo-button):not(.mute-button):not(.listen-button):not(.channel-slot-activate-btn):not(.suggested-action):not(.destructive-action):active {
-  background-color: alpha(@ctp_blue, 0.20);
+  background-color: alpha(@ctp_blue, 0.22);
   background-image: none;
-  border: 1px solid transparent;
+  border: 1px solid alpha(@ctp_blue, 0.65);
   color: @ctp_blue;
   box-shadow: none;
 }
 
 .vocal-tune-root button.vt-btn:not(.record-button):not(.solo-button):not(.mute-button):not(.listen-button):not(.channel-slot-activate-btn):not(.suggested-action):not(.destructive-action):checked:hover {
-  background-color: alpha(@ctp_blue, 0.28);
-  border: 1px solid transparent;
+  background-color: alpha(@ctp_blue, 0.30);
+  border-color: @ctp_blue;
   color: @ctp_blue;
 }
 
@@ -1532,57 +1531,86 @@ shortcuts-section > box > stackswitcher > button {
 }
 
 .vt-icon-btn {
-  min-width: 14px;
-  min-height: 14px;
-  padding: 1px 5px;
+  min-width: 18px;
+  min-height: 18px;
+  padding: 0px 5px;
+  background-color: transparent;
+  border-color: transparent;
+  color: @ctp_subtext0;
 }
 
-.vt-icon-btn image {
-  -gtk-icon-size: 12px;
+.vt-icon-btn:hover {
+  background-color: alpha(@ctp_surface0, 0.85);
+  border-color: alpha(@ctp_surface1, 0.55);
   color: @ctp_text;
 }
 
-.vt-transport-btn { min-width: 26px; }
+.vt-icon-btn image {
+  -gtk-icon-size: 13px;
+  color: inherit;
+}
+
+.vt-transport-btn {
+  min-width: 28px;
+}
+
 .vt-transport-btn image {
   -gtk-icon-size: 14px;
   color: @ctp_text;
 }
 
-/* Segmented groups: shared outer radius, 1 px dividers, no gaps. */
 .vt-linked > button {
   margin: 0;
   border-radius: 0;
-  border: 1px solid transparent;
 }
 
 .vt-linked > button:not(:first-child) {
-  border-left: 1px solid alpha(@ctp_surface1, 0.40);
+  margin-left: -1px;
 }
 
 .vt-linked > button:first-child {
-  border-top-left-radius: 4px;
-  border-bottom-left-radius: 4px;
+  border-top-left-radius: 5px;
+  border-bottom-left-radius: 5px;
 }
 
 .vt-linked > button:last-child {
-  border-top-right-radius: 4px;
-  border-bottom-right-radius: 4px;
+  border-top-right-radius: 5px;
+  border-bottom-right-radius: 5px;
 }
 
-/* Active segment keeps its left divider (no edge step). */
-.vocal-tune-root .vt-linked > button.vt-btn:not(.record-button):not(.solo-button):not(.mute-button):not(.listen-button):not(.channel-slot-activate-btn):not(.suggested-action):not(.destructive-action):checked:not(:first-child),
-.vocal-tune-root .vt-linked > button.vt-btn:not(.record-button):not(.solo-button):not(.mute-button):not(.listen-button):not(.channel-slot-activate-btn):not(.suggested-action):not(.destructive-action):active:not(:first-child) {
-  border-left-color: alpha(@ctp_blue, 0.30);
+.vt-menu-box {
+  padding: 6px;
 }
 
-.vt-menu-box { padding: 4px; }
+.vt-settings-box {
+  min-width: 190px;
+}
+
+.vt-popover-hdr {
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  color: @ctp_subtext0;
+  padding: 2px 4px;
+}
+
+.vt-popover-sep {
+  background-color: alpha(@ctp_surface1, 0.40);
+  min-height: 1px;
+  margin: 4px 0px;
+}
+
+.vt-popover-toggle {
+  min-height: 26px;
+  padding: 0px 10px;
+}
 
 .vt-menu-btn {
-  min-height: 20px;
-  padding: 4px 8px;
-  font-size: 10.5px;
+  min-height: 24px;
+  padding: 4px 10px;
+  font-size: 11px;
   font-weight: 500;
-  border-radius: 4px;
+  border-radius: 5px;
   background: transparent;
   border: none;
   color: @ctp_text;
@@ -1593,58 +1621,110 @@ shortcuts-section > box > stackswitcher > button {
   color: @ctp_blue;
 }
 
-.vt-inspector { background-color: @ctp_mantle; border-left: 1px solid @ctp_crust; }
-.vt-inspector-inner { padding: 0px 6px; }
+.vt-inspector {
+  background-color: @ctp_mantle;
+  border-left: 1px solid alpha(@ctp_surface1, 0.35);
+}
+
+.vt-inspector-inner {
+  padding: 0px 6px;
+}
+
+.vt-insp-card {
+  background-color: alpha(@ctp_base, 0.72);
+  border: 1px solid alpha(@ctp_surface1, 0.32);
+  border-radius: 5px;
+  padding: 0px 6px;
+}
 
 .vt-section-hdr {
-  font-size: 9px;
+  font-size: 8.5px;
   font-weight: 700;
-  letter-spacing: 0.7px;
+  letter-spacing: 0.8px;
   color: @ctp_blue;
-  margin-top: 2px;
+  margin-top: 0px;
   margin-bottom: 0px;
   min-height: 8px;
-  padding: 0px 1px;
+  line-height: 1.0;
+  padding: 0px 2px;
 }
-.vt-section-hdr:first-child { margin-top: 0px; }
 
-.vt-param-row { min-height: 13px; }
+.vt-section-hdr:first-child {
+  margin-top: 0px;
+}
+
+.vt-param-row {
+  min-height: 12px;
+}
 
 .vt-param-label {
   font-size: 9.5px;
   font-weight: 500;
-  color: @ctp_text;
+  color: alpha(@ctp_text, 0.88);
+  min-width: 96px;
   min-height: 11px;
   padding: 0px;
   margin: 0px;
   line-height: 1.1;
 }
 
-.vt-param-scale { padding: 0px; margin: 0px; min-height: 12px; }
-.vt-param-scale trough { min-height: 4px; margin: 0px; border-radius: 3px; background-color: @ctp_surface1; }
-.vt-param-scale highlight { border-radius: 3px; background-color: @ctp_blue; }
+.vt-param-scale {
+  padding: 0px 2px;
+  margin: 0px;
+  min-height: 12px;
+}
+
+.vt-param-scale trough {
+  min-height: 4px;
+  margin: 0px;
+  padding: 0px;
+  border: none;
+  border-radius: 999px;
+  background-color: @ctp_surface1;
+}
+
+.vt-param-scale highlight {
+  min-height: 4px;
+  border-radius: 999px;
+  background-color: @ctp_blue;
+}
+
 .vt-param-scale slider {
   min-width: 9px;
   min-height: 9px;
-  margin: 0px;
-  border-radius: 5px;
+  margin: -2px 0px;
+  padding: 0px;
+  border-radius: 999px;
   background-color: @ctp_text;
   border: 1px solid @ctp_blue;
+  box-shadow: none;
+}
+
+.vt-param-scale slider:hover {
+  background-color: @ctp_blue;
+  border-color: @ctp_text;
 }
 
 .vt-val-btn {
   min-height: 11px;
-  min-width: 52px;
+  min-width: 54px;
   padding: 0px 4px;
   font-size: 9.5px;
   font-weight: 600;
   font-feature-settings: "tnum" 1;
-  background-color: @ctp_surface0;
-  border: 1px solid alpha(@ctp_surface2, 0.85);
-  border-radius: 4px;
+  background-color: alpha(@ctp_surface0, 0.85);
+  background-image: none;
+  border: 1px solid alpha(@ctp_surface1, 0.65);
+  border-radius: 5px;
   color: @ctp_text;
+  box-shadow: none;
 }
-.vt-val-btn:hover { border-color: @ctp_blue; color: @ctp_blue; }
+
+.vt-val-btn:hover {
+  background-color: @ctp_surface0;
+  border-color: alpha(@ctp_blue, 0.85);
+  color: @ctp_blue;
+}
 
 .vt-val-entry {
   min-height: 11px;
@@ -1653,28 +1733,29 @@ shortcuts-section > box > stackswitcher > button {
   background-color: @ctp_surface0;
   color: @ctp_text;
   border: 1px solid @ctp_blue;
-  border-radius: 4px;
+  border-radius: 5px;
 }
 
 .vt-bottom-bar {
   background-color: @ctp_mantle;
   border-top: 1px solid alpha(@ctp_surface1, 0.45);
-  padding: 1px 6px;
+  padding: 1px 8px;
   min-height: 18px;
 }
 
 .vt-time-readout {
+  min-height: 18px;
   font-size: 10.5px;
   font-weight: 700;
   font-feature-settings: "tnum" 1;
   color: @ctp_blue;
   background-color: @ctp_crust;
-  border: 1px solid alpha(@ctp_surface1, 0.45);
+  border: 1px solid alpha(@ctp_surface1, 0.50);
   border-radius: 5px;
-  padding: 1px 6px;
+  padding: 0px 8px;
 }
 
 .vt-overview {
-  border: 1px solid alpha(@ctp_surface1, 0.50);
-  border-radius: 4px;
+  border: 1px solid alpha(@ctp_surface1, 0.55);
+  border-radius: 5px;
 }

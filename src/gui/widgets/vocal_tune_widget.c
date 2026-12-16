@@ -1821,7 +1821,7 @@ build_slider_row (
   row->field_id = field_id;
 
   /* One-column row: label on the left, full-width slider, value on the right. */
-  row->box = gtk_box_new (GTK_ORIENTATION_HORIZONTAL, 4);
+  row->box = gtk_box_new (GTK_ORIENTATION_HORIZONTAL, 8);
   gtk_widget_add_css_class (row->box, "vt-param-row");
   gtk_widget_add_css_class (row->box, "vt-param-tile");
 
@@ -1847,7 +1847,7 @@ build_slider_row (
   gtk_box_append (GTK_BOX (row->box), GTK_WIDGET (row->scale));
 
   row->val_stack = GTK_STACK (gtk_stack_new ());
-  gtk_widget_set_size_request (GTK_WIDGET (row->val_stack), 56, -1);
+  gtk_widget_set_size_request (GTK_WIDGET (row->val_stack), 62, -1);
   gtk_widget_set_hexpand (GTK_WIDGET (row->val_stack), FALSE);
   gtk_widget_set_hexpand_set (GTK_WIDGET (row->val_stack), TRUE);
 
@@ -2608,11 +2608,11 @@ vocal_tune_widget_init (VocalTuneWidget * self)
   /* =========================================================================
    * TOP BAR — ROW 1: Tools, Scale, Mode & Engine (ZERO overflow menus!)
    * ========================================================================= */
-  GtkWidget * row1 = gtk_box_new (GTK_ORIENTATION_HORIZONTAL, 1);
+  GtkWidget * row1 = gtk_box_new (GTK_ORIENTATION_HORIZONTAL, 4);
   gtk_widget_add_css_class (row1, "vt-top-bar");
+  gtk_widget_add_css_class (row1, "vt-top-bar-row1");
 
-  /* Embedded mode switcher: Waveform | Vocal Tune. The pop-out window is
-   * Vocal Tune only, so it hides this group. */
+  /* Embedded mode switcher: Wave | Vocal Tune (hidden in pop-out window) */
   {
     GtkWidget * view_grp = gtk_box_new (GTK_ORIENTATION_HORIZONTAL, 0);
     gtk_widget_add_css_class (view_grp, "linked");
@@ -2634,6 +2634,7 @@ vocal_tune_widget_init (VocalTuneWidget * self)
 
   self->active_btn = GTK_TOGGLE_BUTTON (gtk_toggle_button_new_with_label ("On"));
   gtk_widget_add_css_class (GTK_WIDGET (self->active_btn), "vt-btn");
+  gtk_widget_add_css_class (GTK_WIDGET (self->active_btn), "vt-power-btn");
   gtk_widget_set_tooltip_text (GTK_WIDGET (self->active_btn), "Active / Bypass Vocal Tune");
   g_signal_connect (self->active_btn, "toggled", G_CALLBACK (on_active_toggled), self);
   gtk_box_append (GTK_BOX (row1), GTK_WIDGET (self->active_btn));
@@ -2667,7 +2668,7 @@ vocal_tune_widget_init (VocalTuneWidget * self)
 
   gtk_box_append (GTK_BOX (row1), make_sep ());
 
-  /* Tool buttons: Select, Split Note, Erase Note, Select All */
+  /* Tool mode toggle: Select | Split | Erase */
   GtkWidget * tool_grp = gtk_box_new (GTK_ORIENTATION_HORIZONTAL, 0);
   gtk_widget_add_css_class (tool_grp, "linked");
   gtk_widget_add_css_class (tool_grp, "vt-linked");
@@ -2686,38 +2687,70 @@ vocal_tune_widget_init (VocalTuneWidget * self)
   gtk_box_append (GTK_BOX (tool_grp), GTK_WIDGET (self->tool_select_btn));
   gtk_box_append (GTK_BOX (tool_grp), GTK_WIDGET (self->tool_split_btn));
   gtk_box_append (GTK_BOX (tool_grp), GTK_WIDGET (self->tool_erase_btn));
+  gtk_box_append (GTK_BOX (row1), tool_grp);
 
   self->select_all_btn = GTK_BUTTON (gtk_button_new_with_label ("All"));
   gtk_widget_add_css_class (GTK_WIDGET (self->select_all_btn), "vt-btn");
   gtk_widget_set_tooltip_text (GTK_WIDGET (self->select_all_btn), "Select All Notes");
   g_signal_connect (self->select_all_btn, "clicked", G_CALLBACK (on_select_all_clicked), self);
-  gtk_box_append (GTK_BOX (tool_grp), GTK_WIDGET (self->select_all_btn));
-  gtk_box_append (GTK_BOX (row1), tool_grp);
+  gtk_box_append (GTK_BOX (row1), GTK_WIDGET (self->select_all_btn));
 
   GtkWidget * spacer1 = gtk_box_new (GTK_ORIENTATION_HORIZONTAL, 0);
   gtk_widget_set_hexpand (spacer1, TRUE);
   gtk_box_append (GTK_BOX (row1), spacer1);
+
+  /* Engine: R3 Finer | PSOLA + Sibilance Protect */
+  GtkWidget * eng_grp = gtk_box_new (GTK_ORIENTATION_HORIZONTAL, 0);
+  gtk_widget_add_css_class (eng_grp, "linked");
+  gtk_widget_add_css_class (eng_grp, "vt-linked");
+  self->eng_r3_btn = GTK_TOGGLE_BUTTON (gtk_toggle_button_new_with_label ("R3 Finer"));
+  self->eng_psola_btn = GTK_TOGGLE_BUTTON (gtk_toggle_button_new_with_label ("PSOLA"));
+  gtk_toggle_button_set_group (self->eng_psola_btn, self->eng_r3_btn);
+  gtk_widget_add_css_class (GTK_WIDGET (self->eng_r3_btn), "vt-btn");
+  gtk_widget_add_css_class (GTK_WIDGET (self->eng_psola_btn), "vt-btn");
+  gtk_widget_set_tooltip_text (GTK_WIDGET (self->eng_r3_btn), "Pitch Engine: R3 Finer");
+  gtk_widget_set_tooltip_text (GTK_WIDGET (self->eng_psola_btn), "Pitch Engine: PSOLA");
+  g_signal_connect (self->eng_r3_btn, "toggled", G_CALLBACK (on_engine_toggled), self);
+  g_signal_connect (self->eng_psola_btn, "toggled", G_CALLBACK (on_engine_toggled), self);
+  gtk_box_append (GTK_BOX (eng_grp), GTK_WIDGET (self->eng_r3_btn));
+  gtk_box_append (GTK_BOX (eng_grp), GTK_WIDGET (self->eng_psola_btn));
+  gtk_box_append (GTK_BOX (row1), eng_grp);
+
+  self->sibilance_btn = GTK_TOGGLE_BUTTON (gtk_toggle_button_new_with_label ("Sibilance"));
+  gtk_widget_add_css_class (GTK_WIDGET (self->sibilance_btn), "vt-btn");
+  gtk_widget_set_tooltip_text (GTK_WIDGET (self->sibilance_btn), "Sibilance Protect");
+  g_signal_connect (self->sibilance_btn, "toggled", G_CALLBACK (on_sibilance_toggled), self);
+  gtk_box_append (GTK_BOX (row1), GTK_WIDGET (self->sibilance_btn));
+
+  gtk_box_append (GTK_BOX (row1), make_sep ());
 
   self->popout_btn = GTK_BUTTON (gtk_button_new_with_label ("Pop Out"));
   gtk_widget_add_css_class (GTK_WIDGET (self->popout_btn), "vt-btn");
   g_signal_connect (self->popout_btn, "clicked", G_CALLBACK (on_popout_clicked), self);
   gtk_box_append (GTK_BOX (row1), GTK_WIDGET (self->popout_btn));
 
+  self->close_btn =
+    GTK_BUTTON (make_icon_button ("window-close-symbolic", "Close Vocal Tune"));
+  gtk_widget_add_css_class (GTK_WIDGET (self->close_btn), "vt-close-btn");
+  g_signal_connect (self->close_btn, "clicked", G_CALLBACK (on_close_clicked), self);
+  gtk_box_append (GTK_BOX (row1), GTK_WIDGET (self->close_btn));
+
   gtk_box_append (GTK_BOX (self), make_top_bar_scroll (row1));
 
   /* =========================================================================
-   * TOP BAR — ROW 2: Presets | Key, Scale & Snap | Clip Actions
+   * TOP BAR — ROW 2: Presets | Key, Scale & Snap | Clip & Settings Menus
    * ========================================================================= */
-  GtkWidget * row2 = gtk_box_new (GTK_ORIENTATION_HORIZONTAL, 1);
+  GtkWidget * row2 = gtk_box_new (GTK_ORIENTATION_HORIZONTAL, 4);
   gtk_widget_add_css_class (row2, "vt-top-bar");
   gtk_widget_add_css_class (row2, "vt-top-bar-row2");
 
+  GtkWidget * preset_grp = gtk_box_new (GTK_ORIENTATION_HORIZONTAL, 2);
   self->preset_dd = GTK_DROP_DOWN (gtk_drop_down_new (NULL, NULL));
   rebuild_preset_dropdown (self);
   gtk_widget_add_css_class (GTK_WIDGET (self->preset_dd), "vt-dropdown");
   gtk_widget_set_tooltip_text (GTK_WIDGET (self->preset_dd), "Vocal Tune Presets");
   g_signal_connect (self->preset_dd, "notify::selected", G_CALLBACK (on_preset_selected), self);
-  gtk_box_append (GTK_BOX (row2), GTK_WIDGET (self->preset_dd));
+  gtk_box_append (GTK_BOX (preset_grp), GTK_WIDGET (self->preset_dd));
 
   self->save_preset_btn = GTK_BUTTON (
     make_icon_button ("document-save-symbolic", "Save Preset"));
@@ -2725,8 +2758,9 @@ vocal_tune_widget_init (VocalTuneWidget * self)
     make_icon_button ("user-trash-symbolic", "Delete Preset"));
   g_signal_connect (self->save_preset_btn, "clicked", G_CALLBACK (on_save_preset_clicked), self);
   g_signal_connect (self->del_preset_btn, "clicked", G_CALLBACK (on_del_preset_clicked), self);
-  gtk_box_append (GTK_BOX (row2), GTK_WIDGET (self->save_preset_btn));
-  gtk_box_append (GTK_BOX (row2), GTK_WIDGET (self->del_preset_btn));
+  gtk_box_append (GTK_BOX (preset_grp), GTK_WIDGET (self->save_preset_btn));
+  gtk_box_append (GTK_BOX (preset_grp), GTK_WIDGET (self->del_preset_btn));
+  gtk_box_append (GTK_BOX (row2), preset_grp);
 
   gtk_box_append (GTK_BOX (row2), make_sep ());
 
@@ -2763,9 +2797,11 @@ vocal_tune_widget_init (VocalTuneWidget * self)
   g_signal_connect (self->detect_key_btn, "clicked", G_CALLBACK (on_detect_key_clicked), self);
   gtk_box_append (GTK_BOX (row2), GTK_WIDGET (self->detect_key_btn));
 
-  gtk_box_append (GTK_BOX (row2), make_sep ());
+  GtkWidget * spacer2 = gtk_box_new (GTK_ORIENTATION_HORIZONTAL, 0);
+  gtk_widget_set_hexpand (spacer2, TRUE);
+  gtk_box_append (GTK_BOX (row2), spacer2);
 
-  /* Clip Actions (grouped in one tidy menu) */
+  /* Clip Actions popover */
   GtkWidget * clip_mb = gtk_menu_button_new ();
   gtk_menu_button_set_label (GTK_MENU_BUTTON (clip_mb), "Clip");
   gtk_menu_button_set_always_show_arrow (GTK_MENU_BUTTON (clip_mb), TRUE);
@@ -2804,54 +2840,26 @@ vocal_tune_widget_init (VocalTuneWidget * self)
   gtk_menu_button_set_popover (GTK_MENU_BUTTON (clip_mb), clip_pop);
   gtk_box_append (GTK_BOX (row2), clip_mb);
 
-  GtkWidget * spacer2 = gtk_box_new (GTK_ORIENTATION_HORIZONTAL, 0);
-  gtk_widget_set_hexpand (spacer2, TRUE);
-  gtk_box_append (GTK_BOX (row2), spacer2);
+  /* Vocal Tune Settings popover (Manual p.14-15 preferences) */
+  GtkWidget * settings_mb = gtk_menu_button_new ();
+  gtk_menu_button_set_label (GTK_MENU_BUTTON (settings_mb), "Settings");
+  gtk_menu_button_set_always_show_arrow (GTK_MENU_BUTTON (settings_mb), TRUE);
+  gtk_widget_add_css_class (settings_mb, "vt-menubtn");
+  gtk_widget_set_tooltip_text (settings_mb, "Vocal Tune Defaults & Behavior");
+  GtkWidget * settings_pop = gtk_popover_new ();
+  GtkWidget * settings_box = gtk_box_new (GTK_ORIENTATION_VERTICAL, 4);
+  gtk_widget_add_css_class (settings_box, "vt-menu-box");
+  gtk_widget_add_css_class (settings_box, "vt-settings-box");
 
-  self->close_btn =
-    GTK_BUTTON (make_icon_button ("window-close-symbolic", "Close Vocal Tune"));
-  g_signal_connect (self->close_btn, "clicked", G_CALLBACK (on_close_clicked), self);
-  gtk_box_append (GTK_BOX (row2), GTK_WIDGET (self->close_btn));
+  GtkWidget * prefs_hdr = gtk_label_new ("DEFAULTS");
+  gtk_label_set_xalign (GTK_LABEL (prefs_hdr), 0.0f);
+  gtk_widget_add_css_class (prefs_hdr, "vt-popover-hdr");
+  gtk_box_append (GTK_BOX (settings_box), prefs_hdr);
 
-  gtk_box_append (GTK_BOX (self), make_top_bar_scroll (row2));
-
-  /* =========================================================================
-   * TOP BAR — ROW 3: Engine | All 5 Inline Defaults
-   * ========================================================================= */
-  GtkWidget * row3 = gtk_box_new (GTK_ORIENTATION_HORIZONTAL, 1);
-  gtk_widget_add_css_class (row3, "vt-top-bar");
-  gtk_widget_add_css_class (row3, "vt-top-bar-row3");
-
-  /* Engine: R3 Finer | PSOLA + Sibilance Protect */
-  GtkWidget * eng_grp = gtk_box_new (GTK_ORIENTATION_HORIZONTAL, 0);
-  gtk_widget_add_css_class (eng_grp, "linked");
-  gtk_widget_add_css_class (eng_grp, "vt-linked");
-  self->eng_r3_btn = GTK_TOGGLE_BUTTON (gtk_toggle_button_new_with_label ("R3 Finer"));
-  self->eng_psola_btn = GTK_TOGGLE_BUTTON (gtk_toggle_button_new_with_label ("PSOLA"));
-  gtk_toggle_button_set_group (self->eng_psola_btn, self->eng_r3_btn);
-  gtk_widget_add_css_class (GTK_WIDGET (self->eng_r3_btn), "vt-btn");
-  gtk_widget_add_css_class (GTK_WIDGET (self->eng_psola_btn), "vt-btn");
-  gtk_widget_set_tooltip_text (GTK_WIDGET (self->eng_r3_btn), "Pitch Engine: R3 Finer");
-  gtk_widget_set_tooltip_text (GTK_WIDGET (self->eng_psola_btn), "Pitch Engine: PSOLA");
-  g_signal_connect (self->eng_r3_btn, "toggled", G_CALLBACK (on_engine_toggled), self);
-  g_signal_connect (self->eng_psola_btn, "toggled", G_CALLBACK (on_engine_toggled), self);
-  gtk_box_append (GTK_BOX (eng_grp), GTK_WIDGET (self->eng_r3_btn));
-  gtk_box_append (GTK_BOX (eng_grp), GTK_WIDGET (self->eng_psola_btn));
-  gtk_box_append (GTK_BOX (row3), eng_grp);
-
-  self->sibilance_btn = GTK_TOGGLE_BUTTON (gtk_toggle_button_new_with_label ("Sibilance"));
-  gtk_widget_add_css_class (GTK_WIDGET (self->sibilance_btn), "vt-btn");
-  gtk_widget_set_tooltip_text (GTK_WIDGET (self->sibilance_btn), "Sibilance Protect");
-  g_signal_connect (self->sibilance_btn, "toggled", G_CALLBACK (on_sibilance_toggled), self);
-  gtk_box_append (GTK_BOX (row3), GTK_WIDGET (self->sibilance_btn));
-
-  gtk_box_append (GTK_BOX (row3), make_sep ());
-
-  /* All 5 Direct Inline Settings from Manual p.14-15 */
-  self->pref_est_key_btn = GTK_TOGGLE_BUTTON (gtk_toggle_button_new_with_label ("Est. Key"));
-  self->pref_no_corr_btn = GTK_TOGGLE_BUTTON (gtk_toggle_button_new_with_label ("No Corr."));
-  self->pref_last_preset_btn = GTK_TOGGLE_BUTTON (gtk_toggle_button_new_with_label ("Last Preset"));
-  self->pref_follow_btn = GTK_TOGGLE_BUTTON (gtk_toggle_button_new_with_label ("Follow"));
+  self->pref_est_key_btn = GTK_TOGGLE_BUTTON (gtk_toggle_button_new_with_label ("Estimate Key & Scale"));
+  self->pref_no_corr_btn = GTK_TOGGLE_BUTTON (gtk_toggle_button_new_with_label ("Start Without Correction"));
+  self->pref_last_preset_btn = GTK_TOGGLE_BUTTON (gtk_toggle_button_new_with_label ("Start With Last Preset"));
+  self->pref_follow_btn = GTK_TOGGLE_BUTTON (gtk_toggle_button_new_with_label ("Follow Playhead"));
   gtk_widget_set_tooltip_text (GTK_WIDGET (self->pref_est_key_btn), "Estimate Key/Scale on open");
   gtk_widget_set_tooltip_text (GTK_WIDGET (self->pref_no_corr_btn), "Start Without Correction");
   gtk_widget_set_tooltip_text (GTK_WIDGET (self->pref_last_preset_btn), "Start With Last Preset");
@@ -2860,14 +2868,27 @@ vocal_tune_widget_init (VocalTuneWidget * self)
   gtk_widget_add_css_class (GTK_WIDGET (self->pref_no_corr_btn), "vt-btn");
   gtk_widget_add_css_class (GTK_WIDGET (self->pref_last_preset_btn), "vt-btn");
   gtk_widget_add_css_class (GTK_WIDGET (self->pref_follow_btn), "vt-btn");
+  gtk_widget_add_css_class (GTK_WIDGET (self->pref_est_key_btn), "vt-popover-toggle");
+  gtk_widget_add_css_class (GTK_WIDGET (self->pref_no_corr_btn), "vt-popover-toggle");
+  gtk_widget_add_css_class (GTK_WIDGET (self->pref_last_preset_btn), "vt-popover-toggle");
+  gtk_widget_add_css_class (GTK_WIDGET (self->pref_follow_btn), "vt-popover-toggle");
   g_signal_connect (self->pref_est_key_btn, "toggled", G_CALLBACK (on_pref_toggled), self);
   g_signal_connect (self->pref_no_corr_btn, "toggled", G_CALLBACK (on_pref_toggled), self);
   g_signal_connect (self->pref_last_preset_btn, "toggled", G_CALLBACK (on_pref_toggled), self);
   g_signal_connect (self->pref_follow_btn, "toggled", G_CALLBACK (on_pref_toggled), self);
-  gtk_box_append (GTK_BOX (row3), GTK_WIDGET (self->pref_est_key_btn));
-  gtk_box_append (GTK_BOX (row3), GTK_WIDGET (self->pref_no_corr_btn));
-  gtk_box_append (GTK_BOX (row3), GTK_WIDGET (self->pref_last_preset_btn));
-  gtk_box_append (GTK_BOX (row3), GTK_WIDGET (self->pref_follow_btn));
+  gtk_box_append (GTK_BOX (settings_box), GTK_WIDGET (self->pref_est_key_btn));
+  gtk_box_append (GTK_BOX (settings_box), GTK_WIDGET (self->pref_no_corr_btn));
+  gtk_box_append (GTK_BOX (settings_box), GTK_WIDGET (self->pref_last_preset_btn));
+  gtk_box_append (GTK_BOX (settings_box), GTK_WIDGET (self->pref_follow_btn));
+
+  GtkWidget * pop_sep = gtk_separator_new (GTK_ORIENTATION_HORIZONTAL);
+  gtk_widget_add_css_class (pop_sep, "vt-popover-sep");
+  gtk_box_append (GTK_BOX (settings_box), pop_sep);
+
+  GtkWidget * aa_hdr = gtk_label_new ("AUTO-ANCHORS");
+  gtk_label_set_xalign (GTK_LABEL (aa_hdr), 0.0f);
+  gtk_widget_add_css_class (aa_hdr, "vt-popover-hdr");
+  gtk_box_append (GTK_BOX (settings_box), aa_hdr);
 
   const char * const aa_items[] = {
     "Anchors: None", "Anchors: Single", "Anchors: Group", NULL
@@ -2877,9 +2898,13 @@ vocal_tune_widget_init (VocalTuneWidget * self)
   gtk_widget_set_tooltip_text (GTK_WIDGET (self->pref_auto_anchors_dd), "Auto-Anchors Mode");
   g_signal_connect (
     self->pref_auto_anchors_dd, "notify::selected", G_CALLBACK (on_auto_anchors_changed), self);
-  gtk_box_append (GTK_BOX (row3), GTK_WIDGET (self->pref_auto_anchors_dd));
+  gtk_box_append (GTK_BOX (settings_box), GTK_WIDGET (self->pref_auto_anchors_dd));
 
-  gtk_box_append (GTK_BOX (self), make_top_bar_scroll (row3));
+  gtk_popover_set_child (GTK_POPOVER (settings_pop), settings_box);
+  gtk_menu_button_set_popover (GTK_MENU_BUTTON (settings_mb), settings_pop);
+  gtk_box_append (GTK_BOX (row2), settings_mb);
+
+  gtk_box_append (GTK_BOX (self), make_top_bar_scroll (row2));
 
   /* =========================================================================
    * CENTER WORKSPACE: Interactive Pitch/Time Canvas + Compact Parameter Dock
@@ -2931,6 +2956,7 @@ vocal_tune_widget_init (VocalTuneWidget * self)
 
   /* PITCH */
   self->inspector_pitch_box = gtk_box_new (GTK_ORIENTATION_VERTICAL, 0);
+  gtk_widget_add_css_class (self->inspector_pitch_box, "vt-insp-card");
   build_slider_row (self, &self->sliders[0], self->inspector_pitch_box, "Note Sensitivity", 0, 100, 60, 1, 0, "", -1);
   build_slider_row (self, &self->sliders[1], self->inspector_pitch_box, "Retune Time", 0, 500, 70, 1, 0, " ms", VT_PARAM_RETUNE_TIME);
   build_slider_row (self, &self->sliders[2], self->inspector_pitch_box, "Retune Amount", 0, 100, 80, 1, 0, "%", VT_PARAM_RETUNE_AMOUNT);
@@ -2938,19 +2964,22 @@ vocal_tune_widget_init (VocalTuneWidget * self)
 
   /* TONE */
   self->inspector_tone_box = gtk_box_new (GTK_ORIENTATION_VERTICAL, 0);
+  gtk_widget_add_css_class (self->inspector_tone_box, "vt-insp-card");
   build_slider_row (self, &self->sliders[4], self->inspector_tone_box, "Volume", -40, 12, 0, 0.5, 1, " dB", VT_PARAM_VOLUME_DB);
   build_slider_row (self, &self->sliders[5], self->inspector_tone_box, "Formant Corr.", 0, 100, 100, 1, 0, "%", VT_PARAM_FORMANT_CORRECTION);
   build_slider_row (self, &self->sliders[6], self->inspector_tone_box, "Formant Shift", -12, 12, 0, 0.1, 1, " st", VT_PARAM_FORMANT_SHIFT);
 
   /* VIBRATO */
   self->inspector_vib_box = gtk_box_new (GTK_ORIENTATION_VERTICAL, 0);
+  gtk_widget_add_css_class (self->inspector_vib_box, "vt-insp-card");
   build_slider_row (self, &self->sliders[7], self->inspector_vib_box, "Vibrato Depth", 0, 100, 0, 1, 0, "%", VT_PARAM_VIBRATO_DEPTH);
   build_slider_row (self, &self->sliders[8], self->inspector_vib_box, "Vibrato Rate", 2.0, 8.0, 5.0, 0.1, 1, " Hz", VT_PARAM_VIBRATO_RATE);
   build_slider_row (self, &self->sliders[9], self->inspector_vib_box, "Pre Delay", 0, 2000, 500, 10, 0, " ms", VT_PARAM_VIBRATO_PRE_DELAY);
   build_slider_row (self, &self->sliders[10], self->inspector_vib_box, "Rate Delay", 0, 2000, 1000, 10, 0, " ms", VT_PARAM_VIBRATO_RATE_DELAY);
 
-  gtk_box_append (GTK_BOX (insp_vbox), make_section_header ("PITCH & TONE"));
+  gtk_box_append (GTK_BOX (insp_vbox), make_section_header ("PITCH"));
   gtk_box_append (GTK_BOX (insp_vbox), self->inspector_pitch_box);
+  gtk_box_append (GTK_BOX (insp_vbox), make_section_header ("TONE"));
   gtk_box_append (GTK_BOX (insp_vbox), self->inspector_tone_box);
   gtk_box_append (GTK_BOX (insp_vbox), make_section_header ("VIBRATO"));
   gtk_box_append (GTK_BOX (insp_vbox), self->inspector_vib_box);
@@ -2963,7 +2992,7 @@ vocal_tune_widget_init (VocalTuneWidget * self)
   /* =========================================================================
    * BOTTOM MINI-BAR & CLIP OVERVIEW SCROLLPAD
    * ========================================================================= */
-  GtkWidget * bot = gtk_box_new (GTK_ORIENTATION_HORIZONTAL, 4);
+  GtkWidget * bot = gtk_box_new (GTK_ORIENTATION_HORIZONTAL, 6);
   gtk_widget_add_css_class (bot, "vt-bottom-bar");
 
   self->play_start_btn = GTK_BUTTON (
@@ -2999,7 +3028,6 @@ vocal_tune_widget_init (VocalTuneWidget * self)
   g_signal_connect (ov_drag, "drag-update", G_CALLBACK (on_overview_drag_update), self);
   gtk_widget_add_controller (GTK_WIDGET (self->overview), GTK_EVENT_CONTROLLER (ov_drag));
   gtk_box_append (GTK_BOX (bot), GTK_WIDGET (self->overview));
-  gtk_box_append (GTK_BOX (bot), make_sep ());
 
   /* Scope toggle: Region | Full File */
   GtkWidget * scope_grp = gtk_box_new (GTK_ORIENTATION_HORIZONTAL, 0);
