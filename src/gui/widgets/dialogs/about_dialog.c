@@ -11,6 +11,8 @@
 #include <adwaita.h>
 #include <glib/gi18n.h>
 
+#include "src/translators.h"
+
 /**
  * Creates and displays the about dialog.
  */
@@ -28,6 +30,7 @@ about_dialog_widget_new (GtkWindow * parent)
   const char * documenters[] = {
     "Alexandros Theodotou <alex@zrythm.org>", NULL
   };
+  const char * translators = TRANSLATORS_STR;
 
   char * version = zrythm_get_version (true);
   char * sys_nfo = zrythm_get_system_info ();
@@ -40,6 +43,7 @@ about_dialog_widget_new (GtkWindow * parent)
   adw_about_window_set_artists (dialog, artists);
   adw_about_window_set_developers (dialog, authors);
   adw_about_window_set_documenters (dialog, documenters);
+  adw_about_window_set_translator_credits (dialog, translators);
   adw_about_window_set_copyright (
     dialog,
     "Copyright © " COPYRIGHT_YEARS " " COPYRIGHT_NAME
