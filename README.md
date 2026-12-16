@@ -137,6 +137,10 @@ Contributions are welcome! Please read
 before opening a pull request. Development internals are documented in
 the [doc/dev](doc/dev) directory.
 
+## Contributors
+
+- [librelass](https://github.com/librelass) — owner and maintainer
+
 ## Acknowledgments
 
 Katnista stands on the shoulders of great free-software projects:
