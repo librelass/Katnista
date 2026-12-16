@@ -1,0 +1,182 @@
+# SPDX-FileCopyrightText: © 2018-2019 Alexandros Theodotou <alex@zrythm.org>
+# SPDX-License-Identifier: LicenseRef-ZrythmLicense
+
+# Build files
+build
+builddir
+_build
+tmp_builddir
+/Makefile
+/doc/Doxyfile.cfg
+/config.h
+configure
+
+# -- C++
+# Prerequisites
+*.d
+
+# Compiled Object files
+*.slo
+*.lo
+*.o
+*.obj
+**/*/*.so*
+
+# Precompiled Headers
+*.gch
+*.pch
+
+# Compiled Dynamic libraries
+*.so
+*.dylib
+build/*.dll
+
+# Fortran module files
+*.mod
+*.smod
+
+# Compiled Static libraries
+*.lai
+*.la
+*.a
+#*.lib
+
+# Executables
+*.exe
+*.out
+*.app
+
+# -- Vim
+# Swap
+[._]*.s[a-v][a-z]
+[._]*.sw[a-p]
+[._]s[a-rt-v][a-z]
+[._]ss[a-gi-z]
+[._]sw[a-p]
+.vimrc
+
+# Session
+Session.vim
+
+# Temporary
+.netrwhist
+*~
+*.ui#
+**/.deps
+
+# Auto-generated tag files
+tags
+# Persistent undo
+[._]*.un~
+
+# http://www.gnu.org/software/automake
+
+/ar-lib
+/mdate-sh
+/py-compile
+/test-driver
+/ylwrap
+
+# http://www.gnu.org/software/autoconf
+
+autom4te.cache
+/autoscan.log
+/autoscan-*.log
+/aclocal.m4
+/compile
+#/config.guess
+/config.h.in
+/config.log
+/config.status
+#/config.sub
+/configure
+/configure.scan
+/depcomp
+#/install-sh
+/missing
+/stamp-h1
+
+# https://www.gnu.org/software/libtool/
+
+/ltmain.sh
+
+# http://www.gnu.org/software/texinfo
+
+/texinfo.tex
+
+# http://www.gnu.org/software/m4/
+
+m4/libtool.m4
+m4/ltoptions.m4
+m4/ltsugar.m4
+m4/ltversion.m4
+m4/lt~obsolete.m4
+
+# Doxygen
+/doc/html
+/doc/xml
+
+# Backup files
+*.bak
+
+# Valgrind
+vgcore.*
+
+# Translated files
+*.mo
+
+# Packaging hook credentials
+project-defs.sh.inc
+
+# Packaging files
+scripts/package_osx.sh
+obs/PKGBUILD
+obs/PKGBUILD.sig
+obs/zrythm.dsc
+obs/zrythm.spec
+obs/_service
+
+# MacOS stuff
+.DS_Store
+data/osx/Info.plist
+*.dmg
+
+# GLib schemas
+gschemas.compiled
+
+# tests
+coverage.html
+
+# Flatpak
+.flatpak-builder
+
+# valgrind log
+valog*
+
+# massif
+massif*
+
+# callgrind
+callgrind*
+
+# profiling
+results*
+perf.data*
+
+# subprojects
+subprojects/**/*
+!subprojects/*.wrap
+subprojects/*sass*.wrap
+
+# VS Code config
+.vscode
+
+# Python related files
+venv
+
+# GNOME Builder
+.buildconfig
+*.syscap
+
+# KDevelop
+*.kdev4

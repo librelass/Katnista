@@ -1,0 +1,39 @@
+#!/usr/bin/env sh
+# SPDX-FileCopyrightText: © 2021 Alexandros Theodotou <alex@zrythm.org>
+# SPDX-License-Identifier: LicenseRef-ZrythmLicense
+
+flatpak_build="@FLATPAK_BUILD@"
+if [ "$flatpak_build" != "1" ]; then
+  jack_lib="$(ldconfig -p | grep 'libjack.so ' | head -n 1 | cut -d ' ' -f 4)"
+  jack_path=""
+  if [ -n "$jack_lib" ]; then
+    jack_path="$(dirname "$jack_lib")"
+  fi
+
+  export GSETTINGS_SCHEMA_DIR="@SCHEMAS_DIR@"
+
+  # used by the universal installer
+  if [ "@IS_INSTALLER_VER@" = "1" ]; then
+    export GDK_PIXBUF_MODULE_FILE="@LIBDIR@/gdk-pixbuf-2.0/2.10.0/loaders.cache"
+    export PATH="@PREFIX@/libexec:$PATH"
+    export @LD_LIBRARY_PATH_ENV@="@ZRYTHM_CARLA_LIBDIR@:@ZRYTHM_LIBDIR@:@LIBDIR@:${jack_path:+$jack_path:}$@LD_LIBRARY_PATH_ENV@"
+  else
+    export @LD_LIBRARY_PATH_ENV@="@ZRYTHM_CARLA_LIBDIR@:@ZRYTHM_LIBDIR@:${jack_path:+$jack_path:}@LIBDIR@:$@LD_LIBRARY_PATH_ENV@"
+  fi
+fi
+
+# if not first run, set language so that pre-startup
+# output is localized to the user's choice instead
+# of system's locale
+schema_prefix="org.katnista.Katnista"
+cmd="gsettings get $schema_prefix.preferences.ui.general language"
+$cmd > /dev/null
+first_run=`gsettings get $schema_prefix.general first-run`
+if [ $? = 0 ] && [ $first_run = "false" ]; then
+  preferences_lang=`$cmd | sed -e "s|'||g"`
+  lang=`locale -a | grep $preferences_lang | head -n 1`
+  export LANG="$lang"
+  export LC_MESSAGES="$lang"
+fi
+
+"@BIN_DIR@/@PROGRAM_NAME_LOWERCASE@" "$@"

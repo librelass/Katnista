@@ -1,0 +1,1680 @@
+/* Katnista — Refined Studio-Grade Catppuccin Mocha Blue Theme (Stage 1.5) */
+/* GTK4 + Libadwaita + Libpanel | Inspired by Kobaltrak restraint & layering */
+/* SPDX-FileCopyrightText: © 2026 LibreLass */
+/* SPDX-License-Identifier: AGPL-3.0-or-later */
+
+/* ============================================================================
+ * Catppuccin Mocha Palette Tokens (Blue = Sole Primary Accent)
+ * ============================================================================ */
+@define-color ctp_crust      #11111b;
+@define-color ctp_mantle     #181825;
+@define-color ctp_base       #1e1e2e;
+@define-color ctp_surface0   #313244;
+@define-color ctp_surface1   #45475a;
+@define-color ctp_surface2   #585b70;
+@define-color ctp_overlay0   #6c7086;
+@define-color ctp_subtext0   #a6adc8;
+@define-color ctp_text       #cdd6f4;
+@define-color ctp_blue       #89b4fa;
+@define-color ctp_lavender   #b4befe;
+
+/* Strict Catppuccin Mocha Blue — unified accent tokens (zero red/green/yellow/mauve) */
+@define-color ctp_red        #89b4fa;
+@define-color ctp_green      #89b4fa;
+@define-color ctp_yellow     #b4befe;
+@define-color ctp_mauve      #b4befe;
+
+/* ============================================================================
+ * Libadwaita Core Named Color Overrides (Whisper-Quiet Borders & Layering)
+ * ============================================================================ */
+@define-color accent_bg_color           @ctp_blue;
+@define-color accent_color              @ctp_blue;
+@define-color accent_fg_color           @ctp_crust;
+
+@define-color window_bg_color           @ctp_base;
+@define-color window_fg_color           @ctp_text;
+
+@define-color view_bg_color             @ctp_base;
+@define-color view_fg_color             @ctp_text;
+
+@define-color headerbar_bg_color        @ctp_mantle;
+@define-color headerbar_fg_color        @ctp_text;
+@define-color headerbar_border_color    @ctp_crust;
+@define-color headerbar_backdrop_color  @ctp_crust;
+@define-color headerbar_shade_color     alpha(@ctp_crust, 0.50);
+
+@define-color sidebar_bg_color          @ctp_mantle;
+@define-color sidebar_fg_color          @ctp_text;
+@define-color sidebar_backdrop_color    @ctp_crust;
+@define-color sidebar_shade_color       alpha(@ctp_crust, 0.40);
+
+@define-color card_bg_color             alpha(@ctp_surface0, 0.55);
+@define-color card_fg_color             @ctp_text;
+@define-color card_shade_color          alpha(@ctp_crust, 0.35);
+
+@define-color popover_bg_color          @ctp_mantle;
+@define-color popover_fg_color          @ctp_text;
+@define-color popover_shade_color       alpha(@ctp_crust, 0.55);
+
+@define-color dialog_bg_color           @ctp_base;
+@define-color dialog_fg_color           @ctp_text;
+
+@define-color destructive_bg_color      @ctp_blue;
+@define-color destructive_color         @ctp_blue;
+@define-color destructive_fg_color      @ctp_crust;
+
+@define-color success_bg_color          @ctp_blue;
+@define-color success_color             @ctp_blue;
+@define-color success_fg_color          @ctp_crust;
+
+@define-color warning_bg_color          @ctp_lavender;
+@define-color warning_color             @ctp_lavender;
+@define-color warning_fg_color          @ctp_crust;
+
+@define-color error_bg_color            @ctp_blue;
+@define-color error_color               @ctp_blue;
+@define-color error_fg_color            @ctp_crust;
+
+@define-color borders                   alpha(@ctp_surface1, 0.55);
+@define-color shade_color               alpha(@ctp_crust, 0.45);
+@define-color scrollbar_outline_color   @ctp_crust;
+
+/* ============================================================================
+ * Global Typography & Base Surfaces
+ * ============================================================================ */
+window,
+dialog,
+popover,
+menu,
+tooltip,
+widget {
+  font-family: "Google Sans Flex", sans-serif;
+}
+
+window,
+window.background,
+adw-window,
+adw-application-window {
+  background-color: @ctp_base;
+  color: @ctp_text;
+}
+
+headerbar,
+.titlebar {
+  background-color: @ctp_mantle;
+  color: @ctp_text;
+  border-bottom: 1px solid @ctp_crust;
+  box-shadow: none;
+}
+
+headerbar .title {
+  color: @ctp_text;
+  font-weight: 700;
+}
+
+headerbar .subtitle {
+  color: @ctp_subtext0;
+  font-size: smaller;
+}
+
+.dim-label,
+label.dim-label {
+  color: @ctp_subtext0;
+  opacity: 1;
+}
+
+separator {
+  background-color: alpha(@ctp_surface1, 0.45);
+}
+
+.plugin-browser separator,
+.file-browser separator {
+  min-height: 4px;
+  background-color: transparent;
+}
+
+/* ============================================================================
+ * Scoped Focus Rings (Never wrap whole containers/tracklist in a blue box)
+ * ============================================================================ */
+scrolledwindow,
+viewport,
+tracklist,
+arranger-bg,
+timeline-panel,
+paned,
+box,
+grid,
+notebook,
+stack {
+  outline: none;
+  box-shadow: none;
+}
+
+button:focus-visible,
+entry:focus-visible,
+spinbutton:focus-visible,
+searchentry:focus-visible,
+checkbutton:focus-visible,
+switch:focus-visible,
+scale:focus-visible,
+channel-slot:focus-visible,
+channel-send:focus-visible {
+  outline: 1px solid alpha(@ctp_blue, 0.75);
+  outline-offset: -1px;
+}
+
+selection,
+entry selection,
+:not(.sourceview) > text selection {
+  color: @ctp_crust;
+  background-color: @ctp_blue;
+}
+
+/* ============================================================================
+ * Links (Clean Native Style — Zero Ugly Browser Underlines)
+ * ============================================================================ */
+label link,
+bot-bar label link,
+bot-bar a,
+a {
+  color: @ctp_blue;
+  text-decoration: none;
+}
+
+label link:hover,
+bot-bar label link:hover,
+bot-bar a:hover,
+a:hover {
+  color: @ctp_lavender;
+  text-decoration: none;
+}
+
+/* ============================================================================
+ * Empty State / StatusPage Restraint (Soft Muted Workspace Icon, Crisp Type)
+ * Keep Greeter's full-color Katnista logo untouched at 100% opacity.
+ * ============================================================================ */
+main-window statuspage image,
+main-window statuspage .icon,
+clip-editor statuspage image,
+clip-editor statuspage .icon {
+  color: alpha(@ctp_overlay0, 0.55);
+  opacity: 0.28;
+}
+
+statuspage .title {
+  color: @ctp_text;
+  font-weight: 700;
+}
+
+statuspage .description {
+  color: @ctp_subtext0;
+}
+
+/* ============================================================================
+ * Progress Bars, Scrollbars & Scales (Surgical Blue Accent)
+ * ============================================================================ */
+progressbar > trough {
+  background-color: @ctp_surface0;
+  border-radius: 4px;
+}
+
+progressbar > trough > progress {
+  background-color: @ctp_blue;
+  background-image: none;
+  border-radius: 4px;
+}
+
+progressbar > text {
+  color: @ctp_subtext0;
+  padding-bottom: 6px;
+}
+
+scrollbar {
+  background-color: transparent;
+}
+
+scrollbar slider {
+  background-color: alpha(@ctp_surface2, 0.75);
+  border-radius: 999px;
+  min-width: 6px;
+  min-height: 6px;
+}
+
+scrollbar slider:hover {
+  background-color: @ctp_overlay0;
+}
+
+scrollbar slider:active {
+  background-color: @ctp_blue;
+}
+
+scale trough {
+  background-color: @ctp_surface0;
+  border: 1px solid alpha(@ctp_surface1, 0.65);
+  border-radius: 999px;
+}
+
+scale highlight {
+  background-color: @ctp_blue;
+  border-radius: 999px;
+}
+
+scale slider {
+  background-color: @ctp_text;
+  border: 1px solid @ctp_crust;
+}
+
+/* ============================================================================
+ * Lists, Trees, Entries, Popovers & Cards (Refined Tinted Selection)
+ * ============================================================================ */
+treeview.view,
+listview.view,
+columnview.view,
+arranger-bg {
+  background-color: @ctp_base;
+  color: @ctp_text;
+}
+
+/* Recessed Timeline Minimap Trough (distinct from main arranger canvas) */
+arranger-minimap,
+arranger-minimap-bg,
+timeline-minimap-bg {
+  background-color: @ctp_mantle;
+  border-top: 1px solid alpha(@ctp_surface1, 0.35);
+  color: @ctp_text;
+}
+
+listview > row,
+columnview > listview > row {
+  padding: 3px 8px;
+}
+
+treeview.view:hover,
+listview > row:hover,
+listview row:hover,
+columnview > listview > row:hover,
+columnview row:hover {
+  background-color: alpha(@ctp_surface0, 0.65);
+}
+
+treeview.view:selected,
+treeview.view:selected:focus,
+listview > row:selected,
+listview > row:selected:focus,
+listview > row:selected:hover,
+listview row:selected,
+columnview > listview > row:selected,
+columnview > listview > row:selected:focus,
+columnview row:selected {
+  background-color: alpha(@ctp_blue, 0.16);
+  color: @ctp_text;
+  box-shadow: inset 2px 0 0 @ctp_blue;
+}
+
+/* Eliminate double-box artifact around child icon/box inside selected list rows */
+listview > row:selected box,
+listview > row:selected image,
+listview > row:selected label,
+listview row:selected box,
+listview row:selected image,
+listview row:selected label {
+  background-color: transparent;
+  background-image: none;
+  border: none;
+  box-shadow: none;
+}
+
+entry,
+spinbutton,
+searchentry {
+  background-color: @ctp_crust;
+  color: @ctp_text;
+  border: 1px solid alpha(@ctp_surface1, 0.70);
+  border-radius: 6px;
+  box-shadow: none;
+}
+
+entry:focus-within,
+spinbutton:focus-within,
+searchentry:focus-within {
+  border-color: alpha(@ctp_blue, 0.80);
+  box-shadow: none;
+}
+
+/* AdwEntryRow: keep the inner text field transparent so it blends into the
+ * rounded row instead of drawing a dark rectangle inside it. */
+row.entry entry,
+row.entry text,
+.boxed-list entry,
+.boxed-list text {
+  background-color: transparent;
+  background-image: none;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  outline: none;
+  padding: 0;
+  margin: 0;
+  min-height: 0;
+  color: @ctp_text;
+}
+
+row.entry:focus-within {
+  background-color: alpha(@ctp_surface1, 0.55);
+  outline: 1px solid alpha(@ctp_blue, 0.80);
+  outline-offset: -1px;
+}
+
+/* New Project name field: solid #1e1e2e nest, one clean rounded box. */
+row.project-title-row,
+row.project-title-row:focus-within {
+  background-color: @ctp_base;
+  background-image: none;
+  outline: 1px solid alpha(@ctp_surface1, 0.70);
+  outline-offset: -1px;
+}
+
+row.project-title-row:focus-within {
+  outline-color: alpha(@ctp_blue, 0.80);
+}
+
+/* Hide libadwaita's built-in edit icon (it disappears on focus) and show
+ * our own pencil suffix at all times. */
+row.project-title-row .edit-icon {
+  opacity: 0;
+}
+
+row.project-title-row .project-title-edit-icon {
+  min-width: 16px;
+  min-height: 16px;
+  margin-left: 6px;
+  margin-right: 6px;
+  color: @ctp_text;
+}
+
+popover.background {
+  background-color: transparent;
+  background-image: none;
+  border: none;
+  box-shadow: none;
+}
+
+popover.background > arrow {
+  background-color: @ctp_mantle;
+  background-image: none;
+  border: 1px solid alpha(@ctp_surface1, 0.75);
+  box-shadow: none;
+}
+
+popover > contents {
+  background-color: @ctp_mantle;
+  color: @ctp_text;
+  border: 1px solid alpha(@ctp_surface1, 0.75);
+  border-radius: 8px;
+  box-shadow: none;
+}
+
+popover > contents scrolledwindow,
+popover > contents viewport,
+popover > contents stack {
+  background-color: transparent;
+  background-image: none;
+  border: none;
+  box-shadow: none;
+}
+
+popover accelerator {
+  font-size: small;
+  color: @ctp_blue;
+}
+
+.boxed-list,
+list.boxed-list {
+  background-color: @ctp_surface0;
+  border: 1px solid alpha(@ctp_surface1, 0.60);
+  border-radius: 8px;
+}
+
+preferencesgroup .header .title,
+preferencesgroup .header > box,
+preferencesgroup .boxed-list box,
+row .header .title,
+row .header > box,
+row .boxed-list box {
+  background-color: transparent;
+  border-color: transparent;
+}
+
+/* ============================================================================
+ * Buttons & Toggles — Tinted Active State (ZERO Loud Solid-Blue Slabs!)
+ * ============================================================================ */
+.linked > button {
+  margin-left: 0px;
+}
+
+button,
+togglebutton,
+menubutton > button,
+menubutton > togglebutton {
+  min-width: 4px;
+  min-height: 4px;
+  color: @ctp_text;
+  background-color: alpha(@ctp_surface0, 0.85);
+  border: 1px solid alpha(@ctp_surface1, 0.65);
+  border-radius: 6px;
+  box-shadow: none;
+  background-image: none;
+}
+
+button image,
+button label,
+togglebutton image,
+togglebutton label {
+  color: inherit;
+}
+
+button.flat,
+togglebutton.flat,
+menubutton > button.flat,
+menubutton > togglebutton.flat,
+headerbar button:not(.suggested-action):not(.destructive-action),
+.toolbar button:not(.suggested-action):not(.destructive-action) {
+  background-color: transparent;
+  border-color: transparent;
+  color: @ctp_subtext0;
+}
+
+button:hover,
+button.flat:hover,
+button.toggle:hover,
+button.popup:hover,
+button:not(.close):hover,
+button.text-button:hover,
+togglebutton:hover,
+headerbar button:not(.suggested-action):not(.destructive-action):hover,
+.toolbar button:not(.suggested-action):not(.destructive-action):hover {
+  background-color: alpha(@ctp_surface0, 0.90);
+  border-color: alpha(@ctp_surface1, 0.70);
+  color: @ctp_text;
+}
+
+/* Refined Tinted Blue Active/Checked State (Kobaltrak Play / Pill Style) */
+button:not(.record-button):not(.solo-button):not(.mute-button):not(.listen-button):not(.channel-slot-activate-btn):not(.suggested-action):not(.destructive-action):checked,
+button:not(.record-button):not(.solo-button):not(.mute-button):not(.listen-button):not(.channel-slot-activate-btn):not(.suggested-action):not(.destructive-action):active,
+button.toggle:not(.record-button):not(.solo-button):not(.mute-button):not(.listen-button):not(.channel-slot-activate-btn):not(.suggested-action):not(.destructive-action):checked,
+.linked > button:not(.record-button):not(.solo-button):not(.mute-button):not(.listen-button):not(.suggested-action):not(.destructive-action):checked,
+togglebutton:not(.record-button):not(.solo-button):not(.mute-button):not(.listen-button):checked,
+headerbar button:not(.suggested-action):not(.destructive-action):checked,
+headerbar button.toggle:not(.suggested-action):not(.destructive-action):checked,
+.toolbar button:not(.suggested-action):not(.destructive-action):checked,
+.toolbar button.toggle:not(.suggested-action):not(.destructive-action):checked {
+  background-color: alpha(@ctp_blue, 0.16);
+  background-image: none;
+  border: 1px solid alpha(@ctp_blue, 0.65);
+  color: @ctp_blue;
+  box-shadow: none;
+}
+
+button:not(.record-button):not(.solo-button):not(.mute-button):not(.listen-button):not(.channel-slot-activate-btn):not(.suggested-action):not(.destructive-action):checked image,
+button:not(.record-button):not(.solo-button):not(.mute-button):not(.listen-button):not(.channel-slot-activate-btn):not(.suggested-action):not(.destructive-action):checked label,
+button.toggle:not(.record-button):not(.solo-button):not(.mute-button):not(.listen-button):not(.suggested-action):not(.destructive-action):checked image,
+button.toggle:not(.record-button):not(.solo-button):not(.mute-button):not(.listen-button):not(.suggested-action):not(.destructive-action):checked label,
+togglebutton:not(.record-button):not(.solo-button):not(.mute-button):not(.listen-button):checked image,
+togglebutton:not(.record-button):not(.solo-button):not(.mute-button):not(.listen-button):checked label {
+  color: @ctp_blue;
+}
+
+button:not(.record-button):not(.solo-button):not(.mute-button):not(.listen-button):not(.channel-slot-activate-btn):not(.suggested-action):not(.destructive-action):checked:hover,
+togglebutton:not(.record-button):not(.solo-button):not(.mute-button):not(.listen-button):checked:hover {
+  background-color: alpha(@ctp_blue, 0.24);
+  border-color: @ctp_blue;
+  color: @ctp_lavender;
+}
+
+/* Primary CTA Buttons ONLY get Solid Blue + Dark Crust Text/Icon */
+button.suggested-action {
+  background-color: @ctp_blue;
+  border: 1px solid @ctp_blue;
+  color: @ctp_crust;
+  font-weight: 700;
+}
+
+button.suggested-action image,
+button.suggested-action label {
+  color: @ctp_crust;
+}
+
+button.suggested-action:hover {
+  background-color: @ctp_lavender;
+  border-color: @ctp_lavender;
+  color: @ctp_crust;
+}
+
+button.destructive-action {
+  background-color: @ctp_blue;
+  border: 1px solid @ctp_blue;
+  color: @ctp_crust;
+  font-weight: 700;
+}
+
+button.destructive-action image,
+button.destructive-action label {
+  color: @ctp_crust;
+}
+
+/* DAW Toggles — Strictly Catppuccin Mocha Blue Tinted Surface + Crisp Accent Icon/Text */
+button.toggle.record-button:checked,
+button.toggle.record-button:active {
+  background-color: alpha(@ctp_blue, 0.22);
+  border: 1px solid alpha(@ctp_blue, 0.85);
+  color: @ctp_blue;
+}
+
+button.toggle.record-button:checked image,
+button.toggle.record-button:checked label {
+  color: @ctp_blue;
+}
+
+button.toggle.solo-button:checked,
+button.toggle.solo-button:active {
+  background-color: alpha(@ctp_blue, 0.22);
+  border: 1px solid alpha(@ctp_blue, 0.85);
+  color: @ctp_blue;
+}
+
+button.toggle.solo-button:checked image,
+button.toggle.solo-button:checked label {
+  color: @ctp_blue;
+}
+
+button.toggle.mute-button:checked,
+button.toggle.mute-button:active,
+button.toggle.listen-button:checked,
+button.toggle.listen-button:active {
+  background-color: alpha(@ctp_lavender, 0.20);
+  border: 1px solid alpha(@ctp_lavender, 0.80);
+  color: @ctp_lavender;
+}
+
+button.toggle.mute-button:checked image,
+button.toggle.mute-button:checked label,
+button.toggle.listen-button:checked image,
+button.toggle.listen-button:checked label {
+  color: @ctp_lavender;
+}
+
+/* Tiny Power / Enable LED Dot on Channel Slots */
+button.channel-slot-activate-btn {
+  border-radius: 100px;
+  min-height: 0px;
+  min-width: 0px;
+  padding: 4px;
+  margin-left: 4px;
+  background-color: @ctp_crust;
+  border: 1px solid alpha(@ctp_surface2, 0.70);
+}
+
+button.channel-slot-activate-btn:checked,
+button.channel-slot-activate-btn:active {
+  background-color: @ctp_blue;
+  border-color: @ctp_blue;
+}
+
+/* ============================================================================
+ * Libpanel Dock Rails, Switchers & Notebook Tabs (Compact, Quiet, Crisp)
+ * ============================================================================ */
+paneldock,
+panel-dock,
+panelframe,
+panel-frame,
+panelgrid,
+panel-grid,
+panelpaned,
+panel-paned {
+  background-color: @ctp_base;
+  color: @ctp_text;
+}
+
+paneldockchild,
+panel-dock-child,
+panelframeheader,
+panel-frame-header,
+panelframetabbar,
+panel-frame-tab-bar,
+panelframeswitcher,
+panel-frame-switcher,
+panelstatus,
+panel-status {
+  background-color: @ctp_mantle;
+  color: @ctp_text;
+  border-color: @ctp_crust;
+}
+
+panelresizer,
+panel-resizer,
+paned > separator {
+  background-color: @ctp_crust;
+  min-width: 1px;
+  min-height: 1px;
+}
+
+/* Compact, crisp dock rail & panel tab switcher buttons */
+paneltogglebutton button,
+panel-toggle-button button,
+paneltogglebutton,
+panel-toggle-button,
+panelframeswitcher button,
+panel-frame-switcher button,
+panelframeheader button,
+panel-frame-header button,
+panelframetabbar button,
+panel-frame-tab-bar button,
+panelswitcher button,
+panel-switcher button,
+stackswitcher > button,
+viewswitcher button,
+left-dock-edge panelframeswitcher button,
+right-dock-edge panelframeswitcher button,
+bot-dock-edge panelframeswitcher button {
+  background-color: transparent;
+  background-image: none;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  padding: 5px 6px;
+  margin: 2px;
+  min-width: 28px;
+  min-height: 28px;
+  color: @ctp_subtext0;
+  box-shadow: none;
+}
+
+paneltogglebutton button:hover,
+panel-toggle-button button:hover,
+paneltogglebutton:hover,
+panel-toggle-button:hover,
+panelframeswitcher button:hover,
+panel-frame-switcher button:hover,
+panelframeheader button:hover,
+panel-frame-header button:hover,
+panelframetabbar button:hover,
+panel-frame-tab-bar button:hover,
+stackswitcher > button:hover,
+viewswitcher button:hover {
+  background-color: @ctp_surface0;
+  background-image: none;
+  border-color: transparent;
+  color: @ctp_text;
+}
+
+paneltogglebutton button:checked,
+panel-toggle-button button:checked,
+paneltogglebutton:checked,
+panel-toggle-button:checked,
+panelframeswitcher button:checked,
+panel-frame-switcher button:checked,
+panelframeheader button:checked,
+panel-frame-header button:checked,
+panelframetabbar button:checked,
+panel-frame-tab-bar button:checked,
+stackswitcher > button:checked,
+viewswitcher button:checked {
+  background-color: alpha(@ctp_blue, 0.16);
+  background-image: none;
+  border: 1px solid alpha(@ctp_blue, 0.50);
+  color: @ctp_blue;
+  box-shadow: inset 0 -2px 0 @ctp_blue;
+}
+
+paneltogglebutton button:checked image,
+panel-toggle-button button:checked image,
+paneltogglebutton:checked image,
+panel-toggle-button:checked image,
+panelframeswitcher button:checked image,
+panel-frame-switcher button:checked image,
+panelframeheader button:checked image,
+panel-frame-header button:checked image,
+stackswitcher > button:checked image,
+viewswitcher button:checked image,
+panelframeswitcher button:checked label,
+panel-frame-switcher button:checked label,
+stackswitcher > button:checked label,
+viewswitcher button:checked label {
+  color: @ctp_blue;
+}
+
+/* Headerbar / Bot-bar dock toggle buttons: clean tinted square without bottom underline */
+headerbar paneltogglebutton button:checked,
+bot-bar paneltogglebutton button:checked {
+  box-shadow: none;
+  border: 1px solid alpha(@ctp_blue, 0.65);
+}
+
+/* Vertical rail edge indicator on left/right panel dock switchers */
+panelframeswitcher.vertical button:checked,
+panel-frame-switcher.vertical button:checked,
+left-dock-edge panelframeswitcher button:checked,
+right-dock-edge panelframeswitcher button:checked {
+  box-shadow: inset 2px 0 0 @ctp_blue;
+}
+
+notebook > header {
+  background-color: @ctp_mantle;
+  border-color: @ctp_crust;
+}
+
+notebook > header > tabs > tab {
+  background-color: transparent;
+  color: @ctp_subtext0;
+  border-radius: 6px;
+  padding: 4px 8px;
+  margin: 2px;
+}
+
+notebook > header > tabs > tab:hover {
+  background-color: @ctp_surface0;
+  color: @ctp_text;
+}
+
+notebook > header > tabs > tab:checked {
+  background-color: alpha(@ctp_blue, 0.16);
+  color: @ctp_blue;
+  box-shadow: inset 0 -2px 0 @ctp_blue;
+}
+
+notebook stack {
+  background-color: @ctp_base;
+}
+
+/* ============================================================================
+ * DAW Toolbars, Docks, Tracklist & Status Bar
+ * ============================================================================ */
+tracklist,
+ruler,
+piano-roll-labels,
+filechooser #pathbarbox,
+paned {
+  background-color: @ctp_mantle;
+}
+
+.main-window-header,
+left-dock-edge notebook header,
+right-dock-edge notebook header,
+bot-dock-edge notebook header,
+center-dock-bot-box,
+center-dock-bot-box .toolbar,
+tracklist-header,
+top-dock-edge,
+top-dock-edge .toolbar,
+top-bar,
+top-bar .toolbar,
+assistant,
+buttonbox,
+timeline-selection-info,
+.timeline-toolbar,
+piano-roll-selection-info,
+piano-roll-toolbar,
+.plugin-browser .toolbar,
+.file-browser .toolbar,
+bot-dock-edge .toolbar,
+bot-dock-edge .toolbar > stack {
+  background-color: @ctp_mantle;
+  color: @ctp_text;
+  border-color: @ctp_crust;
+}
+
+bot-bar,
+bot-bar .toolbar {
+  background-color: @ctp_crust;
+  color: @ctp_subtext0;
+  border-top: 1px solid alpha(@ctp_surface1, 0.45);
+}
+
+bot-bar {
+  padding: 2px 8px;
+  min-height: 42px;
+}
+
+/* Compact Vertical Dock Rail Tabs (Timeline & Bottom Editor Switchers) */
+main-notebook panelframeswitcher,
+bot-dock-edge panelframeswitcher {
+  padding: 3px 2px;
+}
+
+main-notebook panelframeswitcher button,
+bot-dock-edge panelframeswitcher button {
+  min-height: 30px;
+  min-width: 30px;
+  padding: 5px;
+  margin: 2px 3px;
+}
+
+/* Compact Plugin Browser Tabs, Filter/Sort Bar & Separated Metadata Footer */
+.plugin-browser viewswitcher {
+  padding: 2px 2px 0px 2px;
+}
+
+.plugin-browser viewswitcher button {
+  min-width: 0px;
+  min-height: 36px;
+  padding: 3px 3px;
+  margin: 1px;
+  border-radius: 6px;
+}
+
+.plugin-browser viewswitcher button label {
+  font-size: 10.5px;
+}
+
+.plugin-browser viewswitcher button image {
+  -gtk-icon-size: 14px;
+}
+
+.plugin-browser .toolbar {
+  padding: 2px;
+  border-spacing: 2px;
+}
+
+.plugin-browser .toolbar button,
+.plugin-browser #plugin-sort-type-box button {
+  min-width: 24px;
+  min-height: 26px;
+  padding: 2px 4px;
+  margin: 0px;
+}
+
+.plugin-browser searchbar > revealer > box {
+  padding: 3px 4px;
+  background-color: @ctp_mantle;
+  border-bottom: 1px solid alpha(@ctp_surface1, 0.35);
+}
+
+.plugin-browser-footer {
+  background-color: @ctp_mantle;
+  border-top: 1px solid alpha(@ctp_surface1, 0.45);
+  padding: 4px 6px;
+}
+
+/* Unified Studio-Grade Top Headerbar & Bottom Transport Controls */
+headerbar toolbox button,
+headerbar .linked > button,
+headerbar splitbutton,
+headerbar paneltogglebutton button,
+headerbar paneltogglebutton {
+  min-height: 28px;
+  min-width: 28px;
+  padding: 3px 7px;
+  border-radius: 6px;
+}
+
+headerbar toolbox button {
+  background-color: alpha(@ctp_surface0, 0.55);
+  border: 1px solid alpha(@ctp_surface1, 0.45);
+  color: @ctp_subtext0;
+}
+
+headerbar toolbox button:hover {
+  background-color: @ctp_surface0;
+  border-color: alpha(@ctp_surface1, 0.75);
+  color: @ctp_text;
+}
+
+headerbar toolbox button:checked {
+  background-color: alpha(@ctp_blue, 0.16);
+  border: 1px solid alpha(@ctp_blue, 0.72);
+  color: @ctp_blue;
+}
+
+headerbar toolbox.linked > button {
+  border-radius: 0px;
+}
+
+headerbar toolbox.linked > button:first-child {
+  border-top-left-radius: 6px;
+  border-bottom-left-radius: 6px;
+}
+
+headerbar toolbox.linked > button:last-child {
+  border-top-right-radius: 6px;
+  border-bottom-right-radius: 6px;
+}
+
+bot-bar button,
+bot-bar togglebutton,
+transport-controls button,
+transport-controls togglebutton,
+bot-bar .button-with-menu button,
+bot-bar .button-with-menu togglebutton,
+bot-bar .button-with-menu menubutton > button {
+  min-height: 28px;
+  min-width: 26px;
+  padding: 3px 6px;
+  border-radius: 6px;
+  background-color: @ctp_mantle;
+  background-image: none;
+  border: 1px solid alpha(@ctp_surface1, 0.45);
+  color: @ctp_subtext0;
+  box-shadow: none;
+}
+
+bot-bar button:hover,
+transport-controls button:hover,
+bot-bar .button-with-menu button:hover,
+bot-bar .button-with-menu menubutton > button:hover {
+  background-color: @ctp_surface0;
+  border-color: alpha(@ctp_surface1, 0.75);
+  color: @ctp_text;
+}
+
+bot-bar button:not(.record-button):not(.solo-button):not(.mute-button):checked,
+transport-controls button:not(.record-button):checked,
+bot-bar .button-with-menu button:not(.record-button):checked {
+  background-color: alpha(@ctp_blue, 0.16);
+  background-image: none;
+  border: 1px solid alpha(@ctp_blue, 0.72);
+  color: @ctp_blue;
+}
+
+bot-bar button:not(.record-button):not(.solo-button):not(.mute-button):checked image,
+transport-controls button:not(.record-button):checked image,
+bot-bar .button-with-menu button:not(.record-button):checked image {
+  color: @ctp_blue;
+}
+
+bot-bar button.record-button:checked,
+transport-controls button.record-button:checked {
+  background-color: alpha(@ctp_blue, 0.22);
+  border: 1px solid @ctp_blue;
+  color: @ctp_blue;
+}
+
+bot-bar button.record-button:checked image,
+transport-controls button.record-button:checked image {
+  color: @ctp_blue;
+}
+
+/* Cleanly joined linked groups & slim dropdown chevrons in bot-bar */
+bot-bar .linked > button,
+transport-controls .linked > button,
+bot-bar .button-with-menu.linked > button,
+bot-bar .button-with-menu.linked > menubutton > button {
+  border-radius: 0px;
+}
+
+bot-bar .linked > button:first-child,
+transport-controls .linked > button:first-child,
+bot-bar .button-with-menu.linked > button:first-child {
+  border-top-left-radius: 6px;
+  border-bottom-left-radius: 6px;
+}
+
+bot-bar .linked > button:last-child,
+transport-controls .linked > button:last-child,
+bot-bar .button-with-menu.linked > menubutton:last-child > button {
+  border-top-right-radius: 6px;
+  border-bottom-right-radius: 6px;
+}
+
+bot-bar .button-with-menu menubutton.arrow-button > button,
+bot-bar .button-with-menu .arrow-button button {
+  min-width: 16px;
+  padding: 3px 3px;
+  border-left-width: 0px;
+}
+
+bot-bar paneltogglebutton,
+bot-bar panel-toggle-button,
+bot-bar paneltogglebutton button,
+bot-bar panel-toggle-button button {
+  min-width: 30px;
+  min-height: 30px;
+  padding: 3px;
+  margin: 0px;
+  border-radius: 6px;
+}
+
+.header tabs,
+.header header,
+.header .toolbar,
+.header > box {
+  background-color: @ctp_crust;
+}
+
+.header notebook {
+  border-right: 0px;
+}
+
+.header > box {
+  border-top: 1px solid @ctp_crust;
+  border-bottom: 1px solid @ctp_crust;
+  border-right: 1px solid @ctp_crust;
+}
+
+.header > box > box {
+  border-top: 1px solid alpha(@ctp_surface0, 0.65);
+}
+
+/* ============================================================================
+ * Arranger, Mixer, Channels, Inspector & Plugin Slots
+ * ============================================================================ */
+track-grid:selected,
+channel:selected,
+region:selected,
+chord:selected,
+marker:selected,
+scale-object:selected,
+midi-note:selected,
+velocity:selected,
+automation-point:selected {
+  background-color: alpha(@ctp_blue, 0.14);
+}
+
+filechooser button:checked,
+filechooser button:active {
+  border-color: alpha(@ctp_blue, 0.70);
+}
+
+track-grid:hover,
+chord:hover,
+channel-slot:hover:not(:selected),
+channel-send:hover:not(:selected) {
+  background-color: alpha(@ctp_surface0, 0.55);
+}
+
+/* Clean, quiet Inspector cards (no double-bordered gray cages) */
+.inspector expander-box,
+.inspector two-col-expander-box,
+modulator-view two-col-expander-box {
+  margin: 3px 4px;
+  border: 1px solid alpha(@ctp_surface1, 0.45);
+  border-radius: 6px;
+  background-color: alpha(@ctp_base, 0.90);
+}
+
+.inspector expander-box > button,
+.inspector two-col-expander-box > button {
+  background-color: alpha(@ctp_surface0, 0.65);
+  border: none;
+  border-bottom: 1px solid alpha(@ctp_surface1, 0.35);
+  border-top-left-radius: 5px;
+  border-top-right-radius: 5px;
+  border-bottom-left-radius: 0px;
+  border-bottom-right-radius: 0px;
+  padding: 3px 6px;
+  min-height: 24px;
+  color: @ctp_text;
+}
+
+.inspector two-col-expander-box > box,
+.inspector expander-box > box {
+  padding: 3px 4px;
+  border-spacing: 3px;
+}
+
+.inspector expander-box > button:hover,
+.inspector two-col-expander-box > button:hover {
+  background-color: @ctp_surface0;
+}
+
+.inspector expander-box button.toggle,
+.inspector expander-box button.popup,
+.inspector two-col-expander-box button.toggle,
+.inspector two-col-expander-box button.popup,
+modulator-view two-col-expander-box button.toggle,
+modulator-view two-col-expander-box button.popup {
+  background-color: alpha(@ctp_surface0, 0.75);
+  border: 1px solid alpha(@ctp_surface1, 0.50);
+}
+
+.inspector expander-box button:hover,
+.inspector two-col-expander-box button:hover,
+modulator-view two-col-expander-box button:hover {
+  background-color: @ctp_surface1;
+}
+
+.inspector .fader-controls-expander buttonbox {
+  border-bottom-left-radius: 5px;
+  border-bottom-right-radius: 5px;
+}
+
+.track-input-expander button.toggle {
+  padding-left: 4px;
+  padding-right: 4px;
+}
+
+channel {
+  background-color: @ctp_mantle;
+  border-right: 1px solid @ctp_crust;
+}
+
+channel grid {
+  padding-left: 3px;
+  padding-right: 3px;
+}
+
+channel grid button {
+  padding-top: 2px;
+  padding-bottom: 2px;
+}
+
+channel button.flat {
+  padding-left: 3px;
+  padding-right: 3px;
+}
+
+channel expander-box {
+  border: 1px solid alpha(@ctp_surface1, 0.40);
+  border-radius: 6px;
+}
+
+channel expander-box > button {
+  padding: 4px 6px 4px 6px;
+}
+
+channel button:not(:checked),
+folder-channel button:not(:checked) {
+  background-color: transparent;
+  border-color: transparent;
+}
+
+channel button:hover,
+channel menubutton:hover,
+channel button.toggle:hover,
+folder-channel button:hover,
+folder-channel menubutton:hover,
+folder-channel button.toggle:hover {
+  background-color: alpha(@ctp_surface0, 0.80);
+}
+
+.piano_roll_key_box,
+.chord_key {
+  border-style: solid;
+  border-bottom-width: 1px;
+  border-color: alpha(@ctp_surface1, 0.50);
+}
+
+track-lane,
+automation-lane {
+  border-style: solid;
+  border-top-width: 1px;
+  border-color: alpha(@ctp_surface1, 0.45);
+}
+
+/* Recessed, tidy Insert & Send Slots (compact for laptop-height Fader breathing room) */
+channel-send,
+channel-slot {
+  font-size: x-small;
+  border-radius: 4px;
+  min-height: 17px;
+  padding: 1px 6px;
+  margin: 1px 2px;
+}
+
+channel-send:not(.empty),
+channel-slot:not(.empty) {
+  font-weight: 700;
+}
+
+channel-send.empty,
+channel-slot.empty {
+  font-style: normal;
+  color: #7f849c;
+  background-color: @ctp_mantle;
+  border: 1px solid alpha(@ctp_surface0, 0.65);
+}
+
+channel-send.empty:hover,
+channel-slot.empty:hover {
+  border-color: alpha(@ctp_surface1, 0.85);
+  color: @ctp_subtext0;
+}
+
+channel-slot:not(.empty).disabled {
+  background-color: alpha(@ctp_surface0, 0.70);
+  border: 1px solid alpha(@ctp_surface1, 0.55);
+  color: @ctp_subtext0;
+}
+
+channel-slot:not(.empty).disabled:checked {
+  background-color: @ctp_surface1;
+  color: @ctp_text;
+}
+
+channel-slot:not(.empty):not(.disabled) {
+  background-color: alpha(@ctp_surface0, 0.90);
+  color: @ctp_text;
+  border: 1px solid alpha(@ctp_blue, 0.45);
+}
+
+channel-slot:not(.empty):not(.disabled):checked {
+  background-color: alpha(@ctp_blue, 0.22);
+  border: 1px solid @ctp_blue;
+  color: @ctp_blue;
+}
+
+channel-slot:not(.empty):selected {
+  border-color: @ctp_blue;
+  border-style: solid;
+  border-width: 1px;
+  box-shadow: inset 2px 0 0 @ctp_blue;
+}
+
+volume {
+  padding: 4px;
+}
+
+fader-buttons button {
+  padding: 3px;
+}
+
+fader {
+  color: @ctp_blue;
+}
+
+/* ============================================================================
+ * Utility Classes & Misc Widgets
+ * ============================================================================ */
+.splash label,
+statusbar {
+  font-size: 10pt;
+  color: @ctp_subtext0;
+}
+
+.thick-separator {
+  min-height: 4px;
+  min-width: 4px;
+  background-color: transparent;
+}
+
+.section_heading,
+.small-and-bold {
+  font-weight: 700;
+  font-size: small;
+}
+
+.x-small {
+  font-size: x-small;
+}
+
+.xx-small {
+  font-size: xx-small;
+}
+
+stackswitcher button image {
+  padding: 0px 3px 0px 3px;
+}
+
+textview {
+  font-family: Monospace;
+  font-size: 10.5pt;
+  background-color: @ctp_mantle;
+  color: @ctp_text;
+}
+
+.mini-button {
+  padding: 0px;
+}
+
+.small-button {
+  padding: 3px;
+}
+
+.left-of-ruler-box button {
+  min-width: 24px;
+}
+
+.inspector_label {
+  font-size: small;
+  color: @ctp_subtext0;
+}
+
+.button-with-menu button {
+  padding: 3px 6px;
+  min-height: 28px;
+}
+
+.button-with-menu menubutton.arrow-button > button {
+  min-width: 16px;
+  padding: 3px 3px;
+}
+
+left-dock-edge notebook tab,
+right-dock-edge notebook tab {
+  min-height: 24px;
+}
+
+popover.snap-grid-popover button.note-type {
+  padding: 0px 4px 0px 4px;
+}
+
+.selected-element {
+  border: 1px solid alpha(@ctp_blue, 0.32);
+  padding: 0px;
+  border-radius: 4px;
+}
+
+.selectable-element {
+  padding: 3px;
+}
+
+label.small-vertical-lbl {
+  font-family: "Google Sans Flex", sans-serif;
+  font-size: 6pt;
+}
+
+viewswitcher stack,
+event-viewer stack,
+dropdown stack,
+dropdown stack:hover,
+dropdown stack row,
+dropdown stack row:hover,
+row.combo > box.header > box > listview,
+row.combo > box.header > box > listview > row {
+  background-color: transparent;
+}
+
+.toolbar-child-box {
+  border-spacing: 4px;
+}
+
+.signal-preview {
+  background-color: @ctp_mantle;
+  border-color: alpha(@ctp_surface1, 0.45);
+  border-style: solid;
+  border-radius: 6px;
+  border-width: 1px;
+}
+
+digital-meter {
+  margin: 0px;
+}
+
+route-target-selector button.toggle {
+  padding: 2px 3px 2px 6px;
+}
+
+route-target-selector button.toggle label {
+  font-size: 11px;
+}
+
+shortcuts-section > box > stackswitcher > button {
+  padding: 8px;
+  min-width: 16px;
+}
+
+.bold-label {
+  font-weight: 700;
+}
+
+/* ============================================================================
+ * Katnista Vocal Tune (Catppuccin Mocha Blue + Google Sans Flex)
+ * ============================================================================ */
+
+.vocal-tune-root {
+  background-color: @ctp_base;
+  color: @ctp_text;
+  font-family: "Google Sans Flex", sans-serif;
+}
+
+.vt-mode-bar {
+  background-color: @ctp_mantle;
+  border-bottom: 1px solid alpha(@ctp_surface1, 0.35);
+  padding: 2px 6px;
+  min-height: 22px;
+}
+
+.vt-bar-scroll {
+  background-color: transparent;
+  border: none;
+}
+
+/* All three toolbar rows share one quiet surface, split by hairlines. */
+.vt-top-bar {
+  background-color: @ctp_mantle;
+  border-bottom: 1px solid alpha(@ctp_surface1, 0.28);
+  padding: 1px 10px;
+  min-height: 18px;
+}
+
+.vt-top-bar > :first-child { margin-start: 8px; }
+.vt-top-bar > :not(.vt-toolbar-sep):not(:last-child) { margin-end: 8px; }
+
+.vt-top-bar-row2 { background-color: @ctp_mantle; border-bottom: 1px solid alpha(@ctp_surface1, 0.35); }
+.vt-top-bar-row3 { background-color: @ctp_mantle; border-bottom: 1px solid alpha(@ctp_surface1, 0.55); }
+
+.vt-toolbar-sep {
+  background-color: alpha(@ctp_surface1, 0.45);
+  min-width: 1px;
+  margin: 4px 5px;
+}
+
+/* Flat toolbar controls: one height, one type size, borderless.
+   Quiet text by default; soft blue fill when active. */
+.vt-btn,
+.vt-dropdown > button,
+.vt-menubtn > button {
+  min-height: 14px;
+  min-width: 14px;
+  padding: 1px 7px;
+  font-size: 10.5px;
+  font-weight: 500;
+  border-radius: 0;
+  background-color: transparent;
+  background-image: none;
+  border: 1px solid transparent;
+  color: @ctp_subtext0;
+  box-shadow: none;
+}
+
+/* Dropdowns keep a subtle fill so they read as fields. */
+.vt-dropdown > button,
+.vt-menubtn > button {
+  padding: 1px 8px;
+  background-color: alpha(@ctp_surface0, 0.55);
+  color: @ctp_text;
+}
+
+.vt-btn label,
+.vt-dropdown > button label,
+.vt-menubtn > button label {
+  font-size: 10.5px;
+  font-weight: 500;
+  color: inherit;
+}
+
+.vt-btn image,
+.vt-dropdown > button image,
+.vt-menubtn > button image {
+  color: inherit;
+}
+
+.vt-dropdown > button image,
+.vt-menubtn > button image {
+  -gtk-icon-size: 10px;
+  min-width: 10px;
+  min-height: 10px;
+  margin-left: 1px;
+  color: @ctp_subtext0;
+}
+
+.vt-btn:hover {
+  background-color: alpha(@ctp_surface0, 0.85);
+  border-color: transparent;
+  color: @ctp_text;
+}
+
+.vt-dropdown > button:hover,
+.vt-menubtn > button:hover {
+  background-color: alpha(@ctp_surface1, 0.70);
+  border-color: transparent;
+  color: @ctp_text;
+}
+
+/* Active/checked: soft blue fill, blue text, no border. Long chains outrank global :checked rule. */
+.vocal-tune-root button.vt-btn:not(.record-button):not(.solo-button):not(.mute-button):not(.listen-button):not(.channel-slot-activate-btn):not(.suggested-action):not(.destructive-action):checked,
+.vocal-tune-root button.vt-btn:not(.record-button):not(.solo-button):not(.mute-button):not(.listen-button):not(.channel-slot-activate-btn):not(.suggested-action):not(.destructive-action):active {
+  background-color: alpha(@ctp_blue, 0.20);
+  background-image: none;
+  border: 1px solid transparent;
+  color: @ctp_blue;
+  box-shadow: none;
+}
+
+.vocal-tune-root button.vt-btn:not(.record-button):not(.solo-button):not(.mute-button):not(.listen-button):not(.channel-slot-activate-btn):not(.suggested-action):not(.destructive-action):checked:hover {
+  background-color: alpha(@ctp_blue, 0.28);
+  border: 1px solid transparent;
+  color: @ctp_blue;
+}
+
+.vt-btn:disabled,
+.vt-dropdown > button:disabled,
+.vt-menubtn > button:disabled {
+  opacity: 0.35;
+}
+
+.vt-icon-btn {
+  min-width: 14px;
+  min-height: 14px;
+  padding: 1px 5px;
+}
+
+.vt-icon-btn image {
+  -gtk-icon-size: 12px;
+  color: @ctp_text;
+}
+
+.vt-transport-btn { min-width: 26px; }
+.vt-transport-btn image {
+  -gtk-icon-size: 14px;
+  color: @ctp_text;
+}
+
+/* Segmented groups: shared outer radius, 1 px dividers, no gaps. */
+.vt-linked > button {
+  margin: 0;
+  border-radius: 0;
+  border: 1px solid transparent;
+}
+
+.vt-linked > button:not(:first-child) {
+  border-left: 1px solid alpha(@ctp_surface1, 0.40);
+}
+
+.vt-linked > button:first-child {
+  border-top-left-radius: 4px;
+  border-bottom-left-radius: 4px;
+}
+
+.vt-linked > button:last-child {
+  border-top-right-radius: 4px;
+  border-bottom-right-radius: 4px;
+}
+
+/* Active segment keeps its left divider (no edge step). */
+.vocal-tune-root .vt-linked > button.vt-btn:not(.record-button):not(.solo-button):not(.mute-button):not(.listen-button):not(.channel-slot-activate-btn):not(.suggested-action):not(.destructive-action):checked:not(:first-child),
+.vocal-tune-root .vt-linked > button.vt-btn:not(.record-button):not(.solo-button):not(.mute-button):not(.listen-button):not(.channel-slot-activate-btn):not(.suggested-action):not(.destructive-action):active:not(:first-child) {
+  border-left-color: alpha(@ctp_blue, 0.30);
+}
+
+.vt-menu-box { padding: 4px; }
+
+.vt-menu-btn {
+  min-height: 20px;
+  padding: 4px 8px;
+  font-size: 10.5px;
+  font-weight: 500;
+  border-radius: 4px;
+  background: transparent;
+  border: none;
+  color: @ctp_text;
+}
+
+.vt-menu-btn:hover {
+  background-color: @ctp_surface0;
+  color: @ctp_blue;
+}
+
+.vt-inspector { background-color: @ctp_mantle; border-left: 1px solid @ctp_crust; }
+.vt-inspector-inner { padding: 0px 6px; }
+
+.vt-section-hdr {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.7px;
+  color: @ctp_blue;
+  margin-top: 2px;
+  margin-bottom: 0px;
+  min-height: 8px;
+  padding: 0px 1px;
+}
+.vt-section-hdr:first-child { margin-top: 0px; }
+
+.vt-param-row { min-height: 13px; }
+
+.vt-param-label {
+  font-size: 9.5px;
+  font-weight: 500;
+  color: @ctp_text;
+  min-height: 11px;
+  padding: 0px;
+  margin: 0px;
+  line-height: 1.1;
+}
+
+.vt-param-scale { padding: 0px; margin: 0px; min-height: 12px; }
+.vt-param-scale trough { min-height: 4px; margin: 0px; border-radius: 3px; background-color: @ctp_surface1; }
+.vt-param-scale highlight { border-radius: 3px; background-color: @ctp_blue; }
+.vt-param-scale slider {
+  min-width: 9px;
+  min-height: 9px;
+  margin: 0px;
+  border-radius: 5px;
+  background-color: @ctp_text;
+  border: 1px solid @ctp_blue;
+}
+
+.vt-val-btn {
+  min-height: 11px;
+  min-width: 52px;
+  padding: 0px 4px;
+  font-size: 9.5px;
+  font-weight: 600;
+  font-feature-settings: "tnum" 1;
+  background-color: @ctp_surface0;
+  border: 1px solid alpha(@ctp_surface2, 0.85);
+  border-radius: 4px;
+  color: @ctp_text;
+}
+.vt-val-btn:hover { border-color: @ctp_blue; color: @ctp_blue; }
+
+.vt-val-entry {
+  min-height: 11px;
+  padding: 0px 4px;
+  font-size: 9.5px;
+  background-color: @ctp_surface0;
+  color: @ctp_text;
+  border: 1px solid @ctp_blue;
+  border-radius: 4px;
+}
+
+.vt-bottom-bar {
+  background-color: @ctp_mantle;
+  border-top: 1px solid alpha(@ctp_surface1, 0.45);
+  padding: 1px 6px;
+  min-height: 18px;
+}
+
+.vt-time-readout {
+  font-size: 10.5px;
+  font-weight: 700;
+  font-feature-settings: "tnum" 1;
+  color: @ctp_blue;
+  background-color: @ctp_crust;
+  border: 1px solid alpha(@ctp_surface1, 0.45);
+  border-radius: 5px;
+  padding: 1px 6px;
+}
+
+.vt-overview {
+  border: 1px solid alpha(@ctp_surface1, 0.50);
+  border-radius: 4px;
+}

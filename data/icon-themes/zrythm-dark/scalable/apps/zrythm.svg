@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <linearGradient id="katWave" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#89b4fa"/>
+      <stop offset="50%" stop-color="#b4befe"/>
+      <stop offset="100%" stop-color="#89b4fa"/>
+    </linearGradient>
+    <linearGradient id="katFill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#89b4fa" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#89b4fa" stop-opacity="0.02"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Exact Kobaltrak outer & inner rounded-square frame -->
+  <rect x="8" y="8" width="240" height="240" rx="44" fill="#1e1e2e" stroke="#89b4fa" stroke-width="10"/>
+  <rect x="28" y="28" width="200" height="200" rx="28" fill="#181825"/>
+
+  <!-- Subtle architectural pitch-grid guides -->
+  <g stroke="#313244" stroke-width="2" opacity="0.6">
+    <line x1="42" y1="88" x2="214" y2="88"/>
+    <line x1="42" y1="128" x2="214" y2="128"/>
+    <line x1="42" y1="168" x2="214" y2="168"/>
+  </g>
+
+  <!-- Soft tinted acoustic fill inside the feline ear silhouette -->
+  <path d="M 74 152 Q 70 116 80 74 Q 103 82 114 104 Q 128 110 142 104 Q 153 82 176 74 Q 186 116 182 152 Z"
+        fill="url(#katFill)"/>
+
+  <!-- Subtle inner ear harmonic echo lines -->
+  <path d="M 88 128 Q 87 106 91 92 Q 101 98 106 112"
+        fill="none" stroke="#45475a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" opacity="0.8"/>
+  <path d="M 168 128 Q 169 106 165 92 Q 155 98 150 112"
+        fill="none" stroke="#45475a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" opacity="0.8"/>
+
+  <!-- Continuous minimalist feline ear silhouette seamlessly blended into precision audio waveform -->
+  <path d="M 42 152
+           L 52 152
+           L 58 136
+           L 66 170
+           L 74 148
+           Q 71 112 80 74
+           Q 104 82 114 104
+           Q 128 110 142 104
+           Q 152 82 176 74
+           Q 185 112 182 148
+           L 190 170
+           L 198 136
+           L 204 152
+           L 214 152"
+        fill="none" stroke="url(#katWave)" stroke-width="10.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Subtle crisp Catppuccin Text crest sheen on ear tips and crown -->
+  <path d="M 79 84 Q 80 77 81 75 Q 104 83 114 104 Q 128 110 142 104 Q 152 83 175 75 Q 176 77 177 84"
+        fill="none" stroke="#cdd6f4" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/>
+
+  <!-- Center harmonic audio pulse bars (subtle architectural detail below crown) -->
+  <g stroke="#89b4fa" stroke-width="5" stroke-linecap="round" opacity="0.55">
+    <line x1="108" y1="156" x2="108" y2="168"/>
+    <line x1="120" y1="146" x2="120" y2="178"/>
+    <line x1="128" y1="138" x2="128" y2="186"/>
+    <line x1="136" y1="146" x2="136" y2="178"/>
+    <line x1="148" y1="156" x2="148" y2="168"/>
+  </g>
+</svg>

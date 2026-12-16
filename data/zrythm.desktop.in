@@ -1,0 +1,16 @@
+# SPDX-FileCopyrightText: © 2019-2020, 2022 Alexandros Theodotou <alex@zrythm.org>
+# SPDX-License-Identifier: FSFAP
+
+[Desktop Entry]
+Name=@DESKTOP_ENTRY_NAME@
+GenericName=Digital Audio Workstation
+Version=1.0
+Comment=Linux digital audio workstation
+Keywords=daw;audio;midi;music;katnista;
+Exec=@BIN_DIR@/@PROGRAM_NAME_LOWERCASE@_launch
+Icon=org.katnista.Katnista
+Type=Application
+StartupNotify=true
+Categories=AudioVideoEditing;Recorder;Music;AudioVideo;Audio;Sequencer;X-Sound;Midi;X-Jack;
+MimeType=application/x-katnista-project;
+StartupWMClass=katnista

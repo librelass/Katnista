@@ -1,0 +1,10 @@
+prefix=/home/bluecat/Documents/Craft\ Anything/katnista/app/deps/carla-prefix
+libdir=/home/bluecat/Documents/Craft\ Anything/katnista/app/deps/carla-prefix/lib
+includedir=/home/bluecat/Documents/Craft\ Anything/katnista/app/deps/carla-prefix/include
+carla_libdir=${libdir}/carla
+
+Name: carla-host-plugin
+Version: 2.6.0-alpha1
+Description: Carla Host as Native Plugin
+Libs: -L${carla_libdir} -lcarla_host-plugin
+Cflags: -I${includedir}/carla -I${includedir}/carla/includes

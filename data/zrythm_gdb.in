@@ -1,0 +1,48 @@
+#!/usr/bin/env sh
+# SPDX-FileCopyrightText: © 2021-2022 Alexandros Theodotou <alex@zrythm.org>
+# SPDX-License-Identifier: LicenseRef-ZrythmLicense
+
+set -x
+
+flatpak_build="@FLATPAK_BUILD@"
+if [ "$flatpak_build" != "1" ]; then
+  jack_path=$(dirname $(ldconfig -p | grep 'libjack.so ' | head -n 1 | cut -d ' ' -f 4))
+
+  export GSETTINGS_SCHEMA_DIR=@SCHEMAS_DIR@
+
+  # used by the universal installer
+  if [ "@IS_INSTALLER_VER@" = "1" ]; then
+    export GDK_PIXBUF_MODULE_FILE="@LIBDIR@/gdk-pixbuf-2.0/2.10.0/loaders.cache"
+    export PATH="@PREFIX@/libexec:$PATH"
+    export @LD_LIBRARY_PATH_ENV@="@ZRYTHM_CARLA_LIBDIR@:@ZRYTHM_LIBDIR@:@LIBDIR@:$jack_path:$@LD_LIBRARY_PATH_ENV@"
+  else
+    export @LD_LIBRARY_PATH_ENV@="@ZRYTHM_CARLA_LIBDIR@:@ZRYTHM_LIBDIR@:$jack_path:@LIBDIR@:$@LD_LIBRARY_PATH_ENV@"
+  fi
+fi
+
+export G_MESSAGES_DEBUG=zrythm
+
+user_dir="`gsettings get org.katnista.Katnista.preferences.general.paths zrythm-dir | sed s/\'//g`"
+user_gdb_dir="$user_dir/gdb"
+date_str=`date +%Y-%m-%d_%H-%M-%S`
+gdb_out_file="$user_gdb_dir/gdb_$date_str.bt"
+
+gdb -q --batch \
+  -ex "run" \
+  -ex "set logging overwrite on" \
+  -ex "set logging file $gdb_out_file" \
+  -ex "set logging on" \
+  -ex "set pagination off" \
+  -ex "handle SIG32 pass nostop print" \
+  -ex "handle SIGTRAP pass nostop print" \
+  -ex "echo backtrace:\\n" \
+  -ex "backtrace full" \
+  -ex "echo \\n\\nregisters:\\n" \
+  -ex "info registers" \
+  -ex "echo \\n\\ncurrent instructions:\\n" \
+  -ex "x/16i $pc" \
+  -ex "echo \\n\\nthreads backtrace:\\n" \
+  -ex "thread apply all backtrace full" \
+  -ex "set logging off" \
+  -ex "quit" \
+  --args @BIN_DIR@/@PROGRAM_NAME_LOWERCASE@ "$@"
