@@ -18,7 +18,7 @@ chord assistance, and native Linux audio plugin hosting.
 
 ---
 
-# WARNING: Katnista is still not production-ready yet. There are a lot of rooms and bugs to be fixed.
+# _WARNING: Katnista is still not production-ready yet. There are still a lot of rooms and bugs to be fixed._
 
 ![Katnista main window with the Vocal Tune editor open](shots/stage34_fullclip_1366.png) ![Katnista on the first launch](shots/stage2_workspace.png)
 
