@@ -4,7 +4,7 @@
 project (
   'zrythm', ['c', 'cpp'],
   version: files ('VERSION.txt'),
-  license: 'AGPL-3-or-later',
+  license: 'AGPL-3.0-or-later',
   meson_version: '>= 0.58.0',
   default_options: [
     # 1: -Wall
