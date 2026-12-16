@@ -8,7 +8,7 @@ Katnista preserves GNU AGPL-3.0-or-later (`COPYING` and `LICENSES/LicenseRef-Zry
 ## 1. Upstream Zrythm (v1.0.0)
 - **Project:** Zrythm — Digital Audio Workstation
 - **Upstream Source:** `https://gitlab.zrythm.org/zrythm/zrythm` (v1.0.0)
-- **Copyright:** Copyright © 2018–2024 Alexandros Theodotou `<alex@zrythm.org>` and the Zrythm contributors (see `AUTHORS` and `TRANSLATORS`)
+- **Copyright:** Copyright © 2018–2024 Alexandros Theodotou `<alex@zrythm.org>` and the Zrythm contributors (see `AUTHORS`, `THANKS`, and `TRANSLATORS`)
 - **License:** GNU Affero General Public License v3.0 or later (`AGPL-3.0-or-later`) with Section 7 trademark terms (`LICENSES/LicenseRef-ZrythmLicense.txt`)
 - **Trademark Notice:** "Zrythm" and the Zrythm logo are trademarks of Alexandros Theodotou. Katnista is an independent derivative work and uses the Katnista name (`-Dprogram_name=Katnista`).
 

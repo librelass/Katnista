@@ -138,9 +138,9 @@ meson install -C builddir
 Katnista stands on the shoulders of great free-software projects:
 
 - [Zrythm](https://www.zrythm.org/) by Alexandros Theodotou and
-  contributors: the DAW Katnista is derived from. [AUTHORS](AUTHORS)
-  and [TRANSLATORS](TRANSLATORS) document the upstream Zrythm
-  contributors.
+  contributors: the DAW Katnista is derived from. [AUTHORS](AUTHORS),
+  [THANKS](THANKS) and [TRANSLATORS](TRANSLATORS) document the
+  upstream Zrythm contributors.
 - The GTK / libadwaita teams and the wider GNU/Linux audio community
 
 Every bundled third-party component and its license:

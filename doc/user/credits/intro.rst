@@ -33,3 +33,11 @@ manual and the website.
    :download:`TRANSLATORS <../../../TRANSLATORS>`
    file in the source distribution.
 
+Other Contributors
+------------------
+
+.. literalinclude:: ../../../THANKS
+   :language: text
+   :start-after: Thanks:
+   :end-before: ----
+
