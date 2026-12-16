@@ -115,7 +115,7 @@ exhaustive and the partial lists below are not sufficient on their own):
 The bundled scripts build a pinned Carla into `deps/carla-prefix` and
 stage the result under `stage/` with strict baseline x86-64 flags.
 With a suitable system Carla already built and installed (the distro
-`Carla-devel` package is **not** sufficient — see the notes in
+`Carla-devel` package is **not** sufficient, see the notes in
 [BUILD_FROM_SOURCE.md](BUILD_FROM_SOURCE.md)), a direct Meson build
 also works; `program_name` already defaults to `Katnista`:
 
