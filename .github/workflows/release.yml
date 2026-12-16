@@ -36,7 +36,8 @@ jobs:
             libepoxy-dev \
             guile-3.0-dev \
             vamp-plugin-sdk libboost-dev libmagic-dev \
-            libcurl4-openssl-dev libjpeg-dev
+            libcurl4-openssl-dev libjpeg-dev \
+            liblo-dev libjack-jackd2-dev
 
       - name: Fetch AppImage tooling
         run: |
@@ -50,6 +51,7 @@ jobs:
       - name: Build AppImage
         run: |
           set +e
+          rm -rf deps/carla-prefix
           ./scripts/make-appimage.sh 2>&1 | tee build.log
           ec=${PIPESTATUS[0]}
           if [ $ec -ne 0 ]; then
