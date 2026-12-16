@@ -1,6 +1,6 @@
 # Zrythm v1 Build from Source - Reference Guide
 
-> **Source**: Compilation log from `/home/bluecat/Downloads/june1_25692026.txt`  
+> **Source**: Compilation log from a local Fedora machine (log kept in `shots/`)
 > **Target**: Zrythm version 1.0.0 (v1 branch)  
 > **System**: Fedora Linux (using DNF package manager)  
 > **Build System**: Meson + Ninja
@@ -165,4 +165,4 @@ meson compile -C builddir
 
 ---
 
-*Generated from compilation log: `/home/bluecat/Downloads/june1_25692026.txt`*
+*Generated from the original compilation log (kept locally; sanitized copy in `shots/`)*
