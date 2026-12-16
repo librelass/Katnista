@@ -1,7 +1,7 @@
 Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
-Upstream-Name: Zrythm
+Upstream-Name: Katnista
 Upstream-Contact: Alexandros Theodotou <alex@zrythm.org>
-Source: https://gitlab.zrythm.org/zrythm/zrythm
+Source: https://github.com/librelass/Katnista
 License: LicenseRef-ZrythmLicense
 
 Files: .gitlab/issue_templates/*
@@ -371,7 +371,7 @@ Files:
 Copyright: 1998-2010 Steven Goodwin <StevenGoodwin@gmail.com>
 License: GPL-2.0-or-later
 
-Files: data/org.zrythm.Zrythm-mime.xml
+Files: data/org.katnista.Katnista-mime.xml
 Copyright: 2019 Alexandros Theodotou <alex@zrythm.org>
 License: LicenseRef-ZrythmLicense
 
@@ -951,10 +951,3 @@ Files:
   ext/kissfft/kissfft_i32.hh
 Copyright: Mark Borgerding
 License: BSD-3-Clause
-
-Files:
-  build-aux/flatpak/org.zrythm.Zrythm.json
-Copyright: Flathub and Zrythm contributors
-License: AGPL-3.0-or-later
-Comment:
-  Adapted from https://github.com/flathub/org.zrythm.Zrythm.

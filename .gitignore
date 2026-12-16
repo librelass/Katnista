@@ -183,3 +183,6 @@ venv
 
 # Katnista staged install tree (build output of scripts/build-katnista.sh)
 /stage/
+
+# Runtime logs from verify-stage scripts
+shots/*.log

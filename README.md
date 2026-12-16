@@ -9,7 +9,7 @@
 Built for streamlined editing workflows, flexible automation, mixing,
 chord assistance, and native Linux audio plugin hosting.
 
-[![Version](https://img.shields.io/badge/version-1.0.0-blue)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-1.0.0-blue)]
 [![Platform](https://img.shields.io/badge/platform-Linux%20x86--64%20%28Intel%2FAMD%29-lightgrey)](#-requirements)
 [![License](https://img.shields.io/badge/license-AGPL--3.0--or--later-green)](COPYING)
 [![Built with](https://img.shields.io/badge/built%20with-GTK4%20·%20Meson-orange)](BUILD_FROM_SOURCE.md)

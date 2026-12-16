@@ -5,17 +5,17 @@ scripts_conf = {
   'SCRIPTS_DIR': meson.current_build_dir (),
   'MESON_BUILD_ROOT': meson_build_root,
   'MESON_SOURCE_ROOT': meson_src_root,
-  'HOMEPAGE_URL': 'https://www.zrythm.org/en/index.html',
-  'DONATION_URL': 'https://www.zrythm.org/en/community.html#donate',
+  'HOMEPAGE_URL': 'https://katnista.local',
+  'DONATION_URL': 'https://katnista.local/donate',
   'MAIN_REPO_URL': main_repo_url,
   'BUG_REPORT_URL': issue_tracker_url,
   'CHATROOM_URL': chatroom_url,
   'FAQ_URL': faq_url,
   'USER_MANUAL_URL': user_manual_url,
-  'TRANSLATE_URL': 'https://hosted.weblate.org/engage/zrythm/',
-  'CONTACT_URL': 'https://www.zrythm.org/en/community.html#contact',
-  'MAIN_SCREENSHOT_URL': 'https://www.zrythm.org/static/images/screenshots/screenshot-20240208.png',
-  'RELEASE_TAG_BASE_URL': 'https://gitlab.zrythm.org/zrythm/zrythm/-/tags/'
+  'TRANSLATE_URL': 'https://katnista.local/translate',
+  'CONTACT_URL': 'https://katnista.local/community',
+  'MAIN_SCREENSHOT_URL': 'https://katnista.local/screenshot.png',
+  'RELEASE_TAG_BASE_URL': main_repo_url + '/tags/'
   }
 if guile.found ()
   scripts_conf += { 'GUILE': guile.full_path () }

@@ -344,13 +344,13 @@ cdata.set_quoted (
   'NEW_ISSUE_URL', issue_tracker_url + '/new')
 cdata.set_quoted (
   'PRIVACY_POLICY_URL',
-  'https://www.zrythm.org/en/privacy.html')
+  'https://katnista.local/privacy')
 cdata.set_quoted (
   'DONATION_URL',
-  'https://www.zrythm.org/en/community.html#donate')
+  'https://katnista.local/donate')
 cdata.set_quoted (
   'PURCHASE_URL',
-  'https://www.zrythm.org/en/download.html')
+  'https://katnista.local/download')
 cdata.set_quoted (
   'USER_MANUAL_URL', user_manual_url)
 cdata.set_quoted (
