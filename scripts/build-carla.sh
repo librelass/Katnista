@@ -15,7 +15,7 @@ CARLA_SRC="${APP_DIR}/deps/carla-src"
 CARLA_PREFIX="${APP_DIR}/deps/carla-prefix"
 CARLA_COMMIT="97a9e0740baf6df2df942495c02532a624c44682"
 
-if [[ ! -d "${CARLA_SRC}/.git" ]]; then
+if [[ ! -f "${CARLA_SRC}/Makefile" ]]; then
   mkdir -p "${APP_DIR}/deps"
   git clone --depth 1 --branch main https://github.com/falkTX/Carla.git "${CARLA_SRC}"
 fi
@@ -100,7 +100,11 @@ MAKE_ARGS=(
   CXXFLAGS="${BASELINE_FLAGS}"
 )
 
-echo "=== Building Carla (commit $(git -C "${CARLA_SRC}" rev-parse --short HEAD)) ==="
+CARLA_REV="vendored"
+if [[ -d "${CARLA_SRC}/.git" ]]; then
+  CARLA_REV="$(git -C "${CARLA_SRC}" rev-parse --short HEAD)"
+fi
+echo "=== Building Carla (${CARLA_REV}) ==="
 make -C "${CARLA_SRC}" -j"$(nproc)" "${MAKE_ARGS[@]}" \
   backend bridges-plugin bridges-ui discovery plugin
 
